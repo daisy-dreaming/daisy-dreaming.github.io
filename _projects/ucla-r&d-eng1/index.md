@@ -1,18 +1,20 @@
 ---
 layout: post
-title: Super Heavy Booster Catch (Demo Only)
-description:  (I have never been employed by / affiliated with SpaceX. This is for demo use only) 
-    Developing the Super Heavy booster catch project involves designing a robust launch tower with "chopstick" arms, advanced control systems for precise booster alignment, and integrating sophisticated software for real-time trajectory adjustments and structural engineering to handle immense forces.
+title: UCLA R&D Engineer 1 Accomplishments
+description: As a R&D Engineer 1 at UCLA in the Physics & Astronomy Department, I led the manufacturing and acceptance testing of over 1000 PCB's, that will be used in the ME0 Detector for the CMS Experiment at the Large Hadron Collider (LHC). Additionally, I developed two PCB's for updating the teststand for an older FPGA data board.
 skills: 
-  - Structural analysis
-  - Aerodynamic design
-  - Propulsion system integration
-  - Control Algorithem 
-  - Welding
-  - Metal forming
-  - Thermal simulation
+  - PCB Testing
+  - PCB Design
+  - Python Scripting
+  - Electronics Tests
+  - VHDL Firmware
+  - Vivado
+  - Raspberry Pi
+  - Circuit Debugging
+  - Micro-Soldering (repairs and assembly)
+  - Testing & Shipping Protocols
 
-main-image: /project2.jpg
+main-image: /IMG_1075.jpg
 ---
 
 ---
