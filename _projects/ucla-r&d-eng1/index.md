@@ -14,7 +14,7 @@ skills:
   - Micro-Soldering (repairs and assembly)
   - Testing & Shipping Protocols
 
-main-image: /IMG_1075.jpg
+main-image: /IMG_1075.JPG
 ---
 
 ---
