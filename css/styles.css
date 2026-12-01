@@ -584,6 +584,7 @@ footer p {
 .post-view .title-header  {
     width: 100%;
     display: flex;
+    flex-direction: column;
 }
 
 .post-view .title-header  h1 {
