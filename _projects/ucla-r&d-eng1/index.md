@@ -35,12 +35,12 @@ A single GEM layer is a metal foil at High Voltage (HV) with microscopic perfora
 {% include figure.html images="gem_stackup.png" height="300" caption="GEM Layer Stackup [picture sourced from CMS documentation]" %}
 
 ME0 GEM Electronics Board (GEB)
-{% include figure.html images="me0_geb.png" height=400 caption="Picture of GEM Electronics Board (GEB) with labels for various electronics modules" %}
+{% include figure.html images="me0_geb.png" height=500 caption="Picture of GEM Electronics Board (GEB) with labels for various electronics modules" %}
 
 The GEM Electronics Board (GEB) is a base plate PCB that provides interconnects for the ME0 OptoHybrid (OH) boards and VFAT ADC modules, and power from the bPOL DC-DC converters. The GEB is split into a Narrow and Wide panel, with each panel hosting 2 OH modules, 12 ADC modules, and 3 DC-DC modules (1.2VD, 1.2VA, and 2.5V).
 
 ## ME0 OptoHybrid (OH), aka ASIAGO (ASIC And Gigabit Optics)
-{% include figure.html images="me0_oh_top.png, me0_oh_bottom.png" height=400 caption="ME0 OptoHybrid (OH)/ASIAGO Board" sub_captions="Top view of ME0 OH, Bottom view of ME0 OH. The VTRx+ is a small module that plugs into the OH" %}
+{% include figure.html images="me0_oh_top.png, me0_oh_bottom.png" height=300 caption="ME0 OptoHybrid (OH)/ASIAGO Board" sub_captions="Top view of ME0 OH, Bottom view of ME0 OH. The VTRx+ is a small module that plugs into the OH" %}
 
 The OH board provides readout interfaces for six frontend VFAT ADC modules. It has two lpGBT ASICs configured as main (M) and secondary (S) chips, and a VTRx+ optical transceiver module. The VTRx+ has two uplinks (one for each lpGBT chips), and one downlink. Each lpGBT chip takes data from three VFAT modules and serializes it to be sent to the backend via the two VTRx+ uplinks. The main lpGBT chip connects to the VTRx+ downlink, and sends data in serial to the secondary chip.
 
