@@ -269,7 +269,7 @@ nav .right a:last-child:hover{
     font-size: 1.0em;
     text-decoration: none;
     transition: color 0.3s ease; /* Only transition color for performance */
-    margin-bottom: 50px
+    margin-bottom: 10px
 }
 
 .project-card .project-title:hover {
@@ -551,7 +551,7 @@ footer {
 }
 .title-header  h3 {
     line-height: normal;
-    margin-bottom: 50px;
+    margin-bottom: 10px;
 }
 
 .summary img {
