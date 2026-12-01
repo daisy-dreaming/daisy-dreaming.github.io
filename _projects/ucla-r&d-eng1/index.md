@@ -22,8 +22,10 @@ main-image: /ucla_teststand.jpg
 ### Research & Development Engineer 1
 
 # Background
-{% include image-gallery.html images="cms_cross-section.png, me0_stack.png" height="400" %} 
+### a) Cross-section of CMS, b) ME0 Detector Stack
+{% include image-gallery.html images="cms_cross-section.png, me0_stack.png" height="100" %}
 
+The ME0 detector is the most far forward of its class of Gas Electron Multipliers (GEM), meaning it is the closest detector to the beamline within the endcaps. Its addition is part of the LHC High Luminocity (LHC-HL) upgrades. One stack consists of six layers of GEM scintilators and electronic boards, and each endcap has 18 petals.
 
 ## Embedding youtube video
 The second video has the autoplay on. copy and paste the 11-digit id found in the url link. <br>
