@@ -1,8 +1,8 @@
 ---
 layout: post
-title: UCLA R&D Engineer 1 Accomplishments
+title: ME0 OptoHybrid Acceptance Testing
 description: As a R&D Engineer 1 at UCLA in the Physics & Astronomy Department, I led the manufacturing and acceptance testing of over 1000 PCB's, that will be used in the ME0 Detector for the CMS Experiment at the Large Hadron Collider (LHC). Additionally, I developed two PCB's for updating the teststand for an older FPGA data board.
-skills: 
+skills:
   - PCB Testing
   - PCB Design
   - Python Scripting
@@ -18,19 +18,12 @@ main-image: /IMG_1075.JPG
 ---
 
 ---
-# Header 1 
-Used for the title (already generated automatically at the top)
-## Header 2  
-Use this for the header of each section
-### Header 3 
-Use this to have subsection if needed
+## UCLA Physics & Astronomy Department
+### Research & Development Engineer 1
 
+# Background
+{% include images="cms_cross-section.png", "project2.jpg" height="400" %} 
 
-## Embedding images 
-### External images
-{% include image-gallery.html images="https://live.staticflickr.com/65535/52821641477_d397e56bc4_k.jpg, https://live.staticflickr.com/65535/52822650673_f074b20d90_k.jpg" height="400"%}
-<span style="font-size: 10px">"Starship Test Flight Mission" from https://www.flickr.com/photos/spacex/52821641477/</span>  
-You can put in multiple entries. All images will be at a fixed height in the same row. With smaller window, they will switch to columns.  
 
 ### Embeed images
 {% include image-gallery.html images="project2.jpg" height="400" %} 
