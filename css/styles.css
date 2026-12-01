@@ -326,8 +326,15 @@ nav .mobile-nav {
     font-size: 1.4em;
     text-decoration: none;
     transition: color 0.3s ease; 
+    /* margin-bottom: 10px */
+}
+.project-card .project-subtitle {
+    font-size: 1.0em;
+    text-decoration: none;
+    transition: color 0.3s ease; 
     margin-bottom: 10px
 }
+
 
 .project-card .project-title:hover {
     text-decoration: underline;

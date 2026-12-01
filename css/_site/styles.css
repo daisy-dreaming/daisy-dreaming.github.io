@@ -263,6 +263,12 @@ nav .right a:last-child:hover{
     font-size: 1.4em;
     text-decoration: none;
     transition: color 0.3s ease; /* Only transition color for performance */
+    /* margin-bottom: 10px */
+}
+.project-card .project-subtitle {
+    font-size: 1.0em;
+    text-decoration: none;
+    transition: color 0.3s ease; /* Only transition color for performance */
     margin-bottom: 10px
 }
 
@@ -538,6 +544,7 @@ footer {
     /* Align items vertically */
     flex-direction: column;
     align-items: center;
+    margin-bottom: 10px;
 }
 
 .title-header  h1 {
