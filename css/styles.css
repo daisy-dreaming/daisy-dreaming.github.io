@@ -704,6 +704,11 @@ footer p {
     align-self: flex-start;
 }
 
+.post-view .content .latex-subfig figcaption {
+    font-weight: normal;
+}
+
+
 .post-view .content .latex-subfig figcaption::before {
     content: "(" counter(subfig-counter, lower-alpha) ") ";
     font-weight: normal;
