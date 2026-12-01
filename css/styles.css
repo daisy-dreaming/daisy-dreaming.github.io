@@ -708,7 +708,6 @@ footer p {
     font-weight: normal;
 }
 
-
 .post-view .content .latex-subfig figcaption::before {
     content: "(" counter(subfig-counter, lower-alpha) ") ";
     font-weight: normal;
