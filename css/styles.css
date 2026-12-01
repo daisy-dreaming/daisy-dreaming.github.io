@@ -641,6 +641,7 @@ footer p {
 .post-view .content {
     padding: 0 50px;
     border-radius: 10px;
+    counter-reset: fig-counter;
 }
  
 .post-view .content .image-gallery {
@@ -668,7 +669,9 @@ footer p {
     margin: 0 0 5px;
     text-align: center;
 }
-
+.post-view .content .latex-fig figcaption {
+    font-weight: bold;
+}
 .post-view .content .latex-fig figcaption::before {
     content: "Figure " counter(fig-counter) ": ";
     font-weight: bold;
