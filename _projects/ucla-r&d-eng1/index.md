@@ -22,7 +22,7 @@ main-image: /IMG_1075.JPG
 ### Research & Development Engineer 1
 
 # Background
-{% include images="cms_cross-section.png", "me0_stack.png" height="400" %} 
+{% include images="cms_cross-section.png, me0_stack.png" height="400" %} 
 
 
 
