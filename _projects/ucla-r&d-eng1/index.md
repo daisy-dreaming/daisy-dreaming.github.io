@@ -14,7 +14,7 @@ skills:
   - Micro-Soldering (repairs and assembly)
   - Testing & Shipping Protocols
 
-main-image: /IMG_1075.JPG
+main-image: /ucla_teststand.jpg
 ---
 
 ---
@@ -22,8 +22,7 @@ main-image: /IMG_1075.JPG
 ### Research & Development Engineer 1
 
 # Background
-{% include images="cms_cross-section.png, me0_stack.png" height="400" %} 
-
+{% include image-gallery.html images="cms_cross-section.png, me0_stack.png" height="400" %} 
 
 
 ## Embedding youtube video
