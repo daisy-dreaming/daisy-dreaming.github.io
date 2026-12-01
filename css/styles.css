@@ -700,7 +700,7 @@ footer p {
 }
 
 .post-view .content .latex-subfig figcaption::before {
-    content: "(" counter(subfigure-counter, lower-alpha) ") ";
+    content: "(" counter(subfig-counter, lower-alpha) ") ";
     font-weight: normal;
 }
   
