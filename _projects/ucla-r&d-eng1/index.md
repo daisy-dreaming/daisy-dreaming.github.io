@@ -1,6 +1,6 @@
 ---
 layout: post
-title: ME0 OptoHybrid Acceptance Testing
+title: ME0 OptoHybrid Acceptance Testing | ALCT Teststand Upgrades
 subtitle: Research & Development Engineer 1 | UCLA Physics & Astronomy Department
 description: As a R&D Engineer 1 at UCLA in the Physics & Astronomy Department, I led the manufacturing and acceptance testing of over 1000 PCB's, that will be used in the ME0 Detector for the CMS Experiment at the Large Hadron Collider (LHC). Additionally, I developed two PCB's for updating the teststand for an older FPGA data board.
 skills:
@@ -23,10 +23,18 @@ main-image: /ucla_teststand.jpg
 # Background
 ## CMS & ME0 Detector Overview
 
-### a) Cross-section of CMS, b) ME0 Detector Stack
+
+{% include figure.html images="cms_cross-section.png, me0_stack.png" height="300" caption="CMS ME0 Detector System Overview" sub_captions="Cross-section of CMS, ME0 Detector Stack" %}
 {% include image-gallery.html images="cms_cross-section.png, me0_stack.png" height="300" %}
 
 The ME0 detector is the most far forward of its class of Gas Electron Multipliers (GEM), meaning it is the closest detector to the beamline within the endcaps. Its addition is part of the LHC High Luminocity (LHC-HL) upgrades. One stack consists of six layers of GEM scintilators and electronic boards, and each endcap has 18 petals.
+
+{% include image-gallery.html images="gem_holes.png" height="300" %}
+
+
+A single GEM detector layer is a High Voltage (HV) metal foil with microscopic perforations which concentrate the electric field. When a charged particle passes through the detector it ionizes the gas inside the chamber and the electrons produced by ionization travel through the holes and multiply due to the high E field. A typical GEM detector uses a stack of three GEM layers at decreasing HV levels to move the electrons towards the Readout Board which has traces that pick up the signal through induction and are read out as discrete channels by the frontend electronics.
+
+{% include image-gallery.html images="gem_stackup.png" height="300" %}
 
 ME0 GEM Electronics Board (GEB)
 {% include image-gallery.html images="me0_geb.png" height=400%}
@@ -34,22 +42,14 @@ ME0 GEM Electronics Board (GEB)
 The GEM Electronics Board (GEB) provides interconnects for the ME0 OptoHybrid (OH) boards and ADC modules (VFAT), and power from DC-DC converters (bPOL). The GEB is split into a Narrow and Wide panel, with each panel hosting 2 OH modules, 12 VFAT modules, and 3 bPOL DC-DC (1.2VD, 1.2VA, and 2.5V).
 
 ## ME0 OptoHybrid (OH), aka ASIAGO (ASIC And Gigabit Optics)
-{% include image-gallery.html images="me0_oh_top.png, me0_oh_bottom.png" height=400%}
+{% include image-gallery.html images="me0_oh_top.png, me0_oh_bottom.png" height=200%}
 
-The OH board has two lpGBT ASIC chips, and a VTRx+ optical transceiver module. Each lpGBT chip takes data from three VFAT modules and serializes it to be sent to the backend via the VTRx+ uplinks.  The VTRx+ has two uplinks (one for each lpGBT chips), and one downlink. The lpGBT chips are configured as a main (M) and secondary (S). The main chip connects to the VTRx+ downlink, and sends data in serial to the secondary chip.
+The OH board provides readout interfaces for six frontend VFAT ADC modules. It has two lpGBT ASICs configured as main (M) and secondary (S) chips, and a VTRx+ optical transceiver module. The VTRx+ has two uplinks (one for each lpGBT chips), and one downlink. Each lpGBT chip takes data from three VFAT modules and serializes it to be sent to the backend via the two VTRx+ uplinks. The main lpGBT chip connects to the VTRx+ downlink, and sends data in serial to the secondary chip.
 
-## Embedding youtube video
-The second video has the autoplay on. copy and paste the 11-digit id found in the url link. <br>
-*Example* : https://www.youtube.com/watch?v={**MhVw-MHGv4s**}&ab_channel=engineerguy
-{% include youtube-video.html id="MhVw-MHGv4s" autoplay= "false"%}
-{% include youtube-video.html id="XGC31lmdS6s" autoplay = "true" %}
+## ALCT
 
-you can also set up custom size by specifying the width (the aspect ratio has been set to 16/9). The default size is 560 pixels x 315 pixels.  
 
-The width of the video below. Regardless of initial width, all the videos is responsive and will fit within the smaller screen.
-{% include youtube-video.html id="tGCdLEQzde0" autoplay = "false" width= "900px" %}  
 
-<br>
 
 ## Adding a hozontal line
 ---

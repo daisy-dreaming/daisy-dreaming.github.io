@@ -660,6 +660,49 @@ footer p {
     object-fit: contain;
     align-self: flex-start;
 }
+
+.post-view .content .latex-fig {
+    counter-increment: fig-counter;
+    counter-reset: subfig-counter;
+    flex: 1 1 200px;
+    margin: 0 0 5px;
+    text-align: center;
+}
+
+.post-view .content .latex-fig figcaption::before {
+    content: "Figure " counter(fig-counter) ": ";
+    font-weight: bold;
+}
+
+.post-view .content .subfig-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    align-content: flex-start;
+    width: 100%;
+    gap: 10px   
+}
+
+.post-view .content .latex-subfig {
+    counter-increment: subfig-counter;
+    flex: 1 1 200px;
+    margin: 0 0 5px;
+    text-align: center;
+}
+
+.post-view .content .latex-subfig img {
+    max-height: var(--gallery-height); 
+    width: auto; 
+    max-width: 100%;
+    object-fit: contain;
+    align-self: flex-start;
+}
+
+.post-view .content .latex-subfig figcaption::before {
+    content: "(" counter(subfigure-counter, lower-alpha) ") ";
+    font-weight: normal;
+}
   
 .post-view .content  a {
     color: #3498db;
