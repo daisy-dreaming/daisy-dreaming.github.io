@@ -536,6 +536,7 @@ footer {
     width: 100%;
     display: flex;
     /* Align items vertically */
+    flex-direction: column;
     align-items: center;
 }
 
