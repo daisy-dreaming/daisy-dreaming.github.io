@@ -47,6 +47,11 @@ h3 {
     color: var(--text-color);
     font-size: calc(9px + 0.6vw);
 }
+h4 {
+    font-weight: normal;
+    color: var(--text-color);
+    font-size: calc(8px + 0.4vw);
+}
 
 span {
     color: var(--text-color);
