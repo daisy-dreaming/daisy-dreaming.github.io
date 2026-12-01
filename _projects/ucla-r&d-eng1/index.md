@@ -1,6 +1,7 @@
 ---
 layout: post
-title: ME0 OptoHybrid Acceptance Testing | Research & Development Engineer 1 | UCLA Physics & Astronomy Department
+title: ME0 OptoHybrid Acceptance Testing
+subtitle: Research & Development Engineer 1 | UCLA Physics & Astronomy Department
 description: As a R&D Engineer 1 at UCLA in the Physics & Astronomy Department, I led the manufacturing and acceptance testing of over 1000 PCB's, that will be used in the ME0 Detector for the CMS Experiment at the Large Hadron Collider (LHC). Additionally, I developed two PCB's for updating the teststand for an older FPGA data board.
 skills:
   - PCB Testing
@@ -22,6 +23,7 @@ main-image: /ucla_teststand.jpg
 # Background
 {% include image-gallery.html images="cms_cross-section.png, me0_stack.png" height="300" %}
 ### a) Cross-section of CMS, b) ME0 Detector Stack
+
 
 The ME0 detector is the most far forward of its class of Gas Electron Multipliers (GEM), meaning it is the closest detector to the beamline within the endcaps. Its addition is part of the LHC High Luminocity (LHC-HL) upgrades. One stack consists of six layers of GEM scintilators and electronic boards, and each endcap has 18 petals.
 
