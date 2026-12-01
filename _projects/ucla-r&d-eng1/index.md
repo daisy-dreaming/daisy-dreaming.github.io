@@ -22,21 +22,21 @@ main-image: /ucla_teststand.jpg
 
 # Background
 ## CMS & ME0 Detector Overview
-{% include image-gallery.html images="cms_cross-section.png, me0_stack.png" height="300" %}
+
 ### a) Cross-section of CMS, b) ME0 Detector Stack
-{: style="text-align: center;"}
+{% include image-gallery.html images="cms_cross-section.png, me0_stack.png" height="300" %}
 
 The ME0 detector is the most far forward of its class of Gas Electron Multipliers (GEM), meaning it is the closest detector to the beamline within the endcaps. Its addition is part of the LHC High Luminocity (LHC-HL) upgrades. One stack consists of six layers of GEM scintilators and electronic boards, and each endcap has 18 petals.
 
-{% include image-gallery.html images="me0_geb.png" height=400%}
 ME0 GEM Electronics Board (GEB)
-{: style="text-align: center;"}
+{% include image-gallery.html images="me0_geb.png" height=400%}
 
 The GEM Electronics Board (GEB) provides interconnects for the ME0 OptoHybrid (OH) boards and ADC modules (VFAT), and power from DC-DC converters (bPOL). The GEB is split into a Narrow and Wide panel, with each panel hosting 2 OH modules, 12 VFAT modules, and 3 bPOL DC-DC (1.2VD, 1.2VA, and 2.5V).
 
-## ME0 OptoHybrid, aka ASIAGO (ASIC And Gigabit Optics)
+## ME0 OptoHybrid (OH), aka ASIAGO (ASIC And Gigabit Optics)
 {% include image-gallery.html images="me0_oh_top.png, me0_oh_bottom.png" height=400%}
 
+The OH board has two lpGBT ASIC chips, and a VTRx+ optical transceiver module. Each lpGBT chip takes data from three VFAT modules and serializes it to be sent to the backend via the VTRx+ uplinks.  The VTRx+ has two uplinks (one for each lpGBT chips), and one downlink. The lpGBT chips are configured as a main (M) and secondary (S). The main chip connects to the VTRx+ downlink, and sends data in serial to the secondary chip.
 
 ## Embedding youtube video
 The second video has the autoplay on. copy and paste the 11-digit id found in the url link. <br>
