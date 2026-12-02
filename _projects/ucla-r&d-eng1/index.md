@@ -1,6 +1,6 @@
 ---
 layout: post
-title: ME0 OptoHybrid Acceptance Testing | ALCT Teststand Upgrades
+title: ME0 OptoHybrid Acceptance Testing + Additional Accomplishments
 subtitle: Research & Development Engineer 1 | UCLA Physics & Astronomy Department
 description: As a R&D Engineer 1 at UCLA in the Physics & Astronomy Department, I led the manufacturing and acceptance testing of over 1000 PCB's, that will be used in the ME0 Detector for the CMS Experiment at the Large Hadron Collider (LHC). Additionally, I developed two PCB's for updating the teststand for an older FPGA data board.
 skills:
@@ -34,82 +34,15 @@ A single GEM layer is a metal foil at High Voltage (HV) with microscopic perfora
 
 {% include figure.html images="gem_stackup.png" height="300" caption="GEM Layer Stackup [picture sourced from CMS documentation]" %}
 
-ME0 GEM Electronics Board (GEB)
 {% include figure.html images="me0_geb.png" height=500 caption="Picture of GEM Electronics Board (GEB) with labels for various electronics modules" %}
 
 The GEM Electronics Board (GEB) is a base plate PCB that provides interconnects for the ME0 OptoHybrid (OH) boards and VFAT ADC modules, and power from the bPOL DC-DC converters. The GEB is split into a Narrow and Wide panel, with each panel hosting 2 OH modules, 12 ADC modules, and 3 DC-DC modules (1.2VD, 1.2VA, and 2.5V).
 
 ## ME0 OptoHybrid (OH), aka ASIAGO (ASIC And Gigabit Optics)
-{% include figure.html images="me0_oh_top.png, me0_oh_bottom.png" height=300 caption="ME0 OptoHybrid (OH)/ASIAGO Board" sub_captions="Top view of ME0 OH, Bottom view of ME0 OH. The VTRx+ is a small module that plugs into the OH" %}
+{% include figure.html images="OH_diagram.png, me0_oh_top.png, me0_oh_bottom.png" height=300 caption="ME0 OptoHybrid (OH)/ASIAGO Board" sub_captions="Block diagram of ME0 OH, Top view of ME0 OH, Bottom view of ME0 OH. The VTRx+ is a small module that plugs into the OH" %}
 
 The OH board provides readout interfaces for six frontend VFAT ADC modules. It has two lpGBT ASICs configured as main (M) and secondary (S) chips, and a VTRx+ optical transceiver module. The VTRx+ has two uplinks (one for each lpGBT chips), and one downlink. Each lpGBT chip takes data from three VFAT modules and serializes it to be sent to the backend via the two VTRx+ uplinks. The main lpGBT chip connects to the VTRx+ downlink, and sends data in serial to the secondary chip.
 
 ## ALCT
 
-
-
-
-## Adding a hozontal line
----
-
-## Starting a new line
-leave two spaces "  " at the end or enter <br>
-
-## Adding bold text
-this is how you input **bold text**
-
-## Adding italic text
-Italicized text is the *cat's meow*.
-
-## Adding ordered list
-1. First item
-2. Second item
-3. Third item
-4. Fourth item
-
-## Adding unordered list
-- First item
-- Second item
-- Third item
-- Fourth item
-
-## Adding code block
-```ruby
-def hello_world
-  puts "Hello, World!"
-end
-```
-
-```python
-def start()
-  print("time to start!")
-```
-
-```javascript
-let x = 1;
-if (x === 1) {
-  let x = 2;
-  console.log(x);
-}
-console.log(x);
-
-```
-
-## Adding external links
-[Wikipedia](https://en.wikipedia.org)
-
-
-## Adding block quote
-> A blockquote would look great if you need to highlight something
-
-
-## Adding table 
-
-| Header 1 | Header 2 |
-|----------|----------|
-| Row 1, Col 1 | Row 1, Col 2 |
-| Row 2, Col 1 | Row 2, Col 2 |
-
-make sure to leave aline betwen the table and the header
-
-
+{% include figure.html images="ALCT.jpeg" height="400" caption="Picture of the ALCT board" %}
