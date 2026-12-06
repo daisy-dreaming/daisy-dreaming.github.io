@@ -21,8 +21,7 @@ main-image: /ucla_teststand.jpg
 ---
 
 # Background
-## CMS & ME0 Detector Overview
-
+## CMS, Gas-Electron-Multiplier (GEM) Detectors, and ME0 Overview
 
 {% include figure.html images="cms_cross-section.png, me0_stack.png" height="400" caption="CMS ME0 Detector System Overview [pictures sourced from CMS documentation]" sub_captions="Cross-section of CMS, ME0 Detector Stack" height="300" %}
 
@@ -44,9 +43,11 @@ The GEM Electronics Board (GEB) is a base plate PCB that provides interconnects 
 The OH board provides readout interfaces for six frontend VFAT ADC modules. It has two lpGBT ASICs configured as main (M) and secondary (S) chips, and a VTRx+ optical transceiver module. The VTRx+ has two uplinks (one for each lpGBT chips), and one downlink. Each lpGBT chip takes data from three VFAT modules and serializes it to be sent to the backend via the two VTRx+ uplinks. The main lpGBT chip connects to the VTRx+ downlink, and sends data in serial to the secondary chip.
 
 ## Anode Local Charge Track (ALCT) Electronics Board
-Cathode Strip Chambers (CSC) are another detector type used in CMS, that actually predates the GEM detectors. They consist of positively charged anode wires, and negatively charged cathode strips oriented perpendicular to the anode wires. By orienting them perpendicular, the CSC detectors are able to deduce 2D position data, and with additional processing, the anode wires provide accurate and fast temporal data. 
+### Cathode Strip Chambers (CSC)
+ are another detector type used in CMS, that actually predates the GEM detectors. They use positively charged anode wires, and negatively charged cathode strips oriented perpendicular to each other, to deduce 2D position data and fast temporal data with minimal processing. 
 
-Anode Local Charge Tracks (ALCT) is a processing method that finds clusters and reconstructs particle trajectories across the multiple layers of CSC detectors.
+### Anode Local Charge Tracks (ALCT)
+ is a processing method that finds clusters and reconstructs particle trajectories across the multiple layers of CSC detectors.
 
 The ALCT electronics board (ALCT Board) provides readout for the anode wires.
 {% include figure.html images="alct_w_labels.png" height="400" caption="Picture of the ALCT board" %}
