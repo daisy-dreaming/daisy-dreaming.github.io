@@ -69,10 +69,10 @@ Before testing began we outlined clear and comprehensive acceptance criteria:
 1. Visual inspection w/ microscope
 2. No electrical "shorts" on 1.5V or 2.5V power, measured using a multi-meter
 3. QUESO Testing
-  - Full-speed PRBS BER Test down to $$<10^-12$$ w/ FPGA loopback
+  - Full-speed PRBS BER Test down to $<10^{-12}$ w/ FPGA loopback
 4. GEB Testing
   - Communication with VFATs
-  - Downlink + Uplink BER Test down to $$<10^-12$$ w/ VFAT loopback (not full speed)
+  - Downlink + Uplink BER Test down to $<10^{-12}$ w/ VFAT loopback (not full speed)
   - VFAT (DAQ) measurements (noise, crosstalk, phase)
   - ADC measurements (voltage, current, temperature)
   - Power cycling w/ programmable PWR supply (50 power cycles)
