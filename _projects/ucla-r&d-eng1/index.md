@@ -43,6 +43,11 @@ The GEM Electronics Board (GEB) is a base plate PCB that provides interconnects 
 
 The OH board provides readout interfaces for six frontend VFAT ADC modules. It has two lpGBT ASICs configured as main (M) and secondary (S) chips, and a VTRx+ optical-electric transceiver module. The VTRx+ sends and receives data over fiber optic cables, using two uplinks (one for each lpGBT chips), and one downlink, in addition to converting between electrical and optical signals to/from the lpGBTs. Each lpGBT chip takes data from three VFAT modules and serializes it to be sent to the backend via the two VTRx+ uplinks. The main lpGBT chip receives data from the VTRx+ downlink, and sends it in serial to the secondary chip.
 
+## QUESO Tester Board (QUalification of Electrical Signals and Optics)
+{% include figure.html images="quesos.jpg" height=400 caption="Picture of 8 QUESO PCBs mounted on aluminum plates" %}
+
+In order to perform a pseudo-random-bit-sequence (PRBS) bit-error-rate (BER) test at the full operational speed of 40 MHz - the VFAT electronic modules on the GEB cannot perform a loopback test at full speed - we employed the QUESO tester board which has 3 FPGAs on board. The FPGAs additionally perform a unique XOR bitmask encryption on each electrical link (e-link) to ensure that if any are shorted, they cannot artificially pass the BER test from crosstalk. The encryption is performed by XOR-ing a unique key at the byte level, and is then de-encrypted by the backend.
+
 ## Anode Local Charge Track (ALCT) Electronics Board
 ### Cathode Strip Chambers (CSC)
 CSCs are another detector type used in CMS, that actually predates the GEM detectors. They use positively charged anode wires, and negatively charged cathode strips oriented perpendicular to each other, to deduce 2D position data and fast temporal data with minimal processing. 
@@ -64,11 +69,16 @@ Before testing began we outlined clear and comprehensive acceptance criteria:
 1. Visual inspection w/ microscope
 2. No electrical "shorts" on 1.5V or 2.5V power, measured using a multi-meter
 3. QUESO Testing
-  - Full-speed PRBS BER Test down to <10^-12 w/ FPGA loopback
+  - Full-speed PRBS BER Test down to $$<10^-12$$ w/ FPGA loopback
 4. GEB Testing
   - Communication with VFATs
-  - Downlink + Uplink BER Test down to <10^-12 w/ VFAT loopback (not full speed)
+  - Downlink + Uplink BER Test down to $$<10^-12$$ w/ VFAT loopback (not full speed)
   - VFAT (DAQ) measurements (noise, crosstalk, phase)
   - ADC measurements (voltage, current, temperature)
   - Power cycling w/ programmable PWR supply (50 power cycles)
----
+
+I automated all electrical tests using python scripts - 1 for QUESO testing, 1 for GEB tests, and 1 for power cycling (also on the GEB). Completed results would be uploaded to a database by test batch (8 boards), and we kept physical, paper logs in the lab that we would fill out during each test to keep track of boards that passed or not by serial numbers.
+
+{% include figure.html images="packing.png" height="400" caption="Diagram of proposed packaging scheme" %}
+
+We put a lot of thought and scrutiny into our shipping methods, because the last thing we wanted was for the boards to get damaged during international shipping, after doing extensive testing to guarantee these boards will operate for decades. Our initial scheme pictured above actually had a couple drawbacks that came up during talks with other CMS scientists and reviews. 1) The additional pink dissipative/resistive bags are redundant and could potentially decrease the effectivity of the ESD protective bags, which already have dissipative layers on the inside. 2) In order to ship upwards of 1000 boards, we needed to fit more boards in each box, especially since they were to be put in storage at CMS in the same boxes. So, we instead layered 3 sets of 8 boards horizontally, sandwitched by the pink protective, dissipative foam, in addition to pink foam lining the walls of the box.
