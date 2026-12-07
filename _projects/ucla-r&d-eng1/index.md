@@ -9,6 +9,7 @@ skills:
   - Python Scripting
   - Electronics Tests
   - VHDL Firmware
+  - Python
   - Vivado
   - Raspberry Pi
   - Circuit Debugging
@@ -44,12 +45,18 @@ The OH board provides readout interfaces for six frontend VFAT ADC modules. It h
 
 ## Anode Local Charge Track (ALCT) Electronics Board
 ### Cathode Strip Chambers (CSC)
- are another detector type used in CMS, that actually predates the GEM detectors. They use positively charged anode wires, and negatively charged cathode strips oriented perpendicular to each other, to deduce 2D position data and fast temporal data with minimal processing. 
+CSCs are another detector type used in CMS, that actually predates the GEM detectors. They use positively charged anode wires, and negatively charged cathode strips oriented perpendicular to each other, to deduce 2D position data and fast temporal data with minimal processing. 
 
 ### Anode Local Charge Tracks (ALCT)
- is a processing method that finds clusters and reconstructs particle trajectories across the multiple layers of CSC detectors.
+ALCTs are a processing method that finds clusters and reconstructs particle trajectories across the multiple layers of CSC detectors.
 
 The ALCT electronics board (ALCT Board) provides readout for the anode wires.
 {% include figure.html images="alct_w_labels.png" height="400" caption="Picture of the ALCT board" %}
 
-The ALCT Board has an FPGA module on-board that does pre-processing of the incoming data
+The ALCT Board has an FPGA module on-board that does pre-processing of the incoming data including the clustering algorithm to find the tracks. Additional processing is done using the latency of the signals from the anode wires to deduce more accurate timing data. This data is then combined with data from the cathodes to detect events.
+
+# ME0 OH Acceptance Testing
+
+{% include figure.html images="ucla_teststand_w_labels.png" height="400" caption="Picture of the ME0 OptoHybrid (OH) teststand at UCLA. Not pictured here: Outgoing table for packing and shipping boards to CERN Storage cabinets with locks for PCB’s and misc. lab supplies" %}
+
+

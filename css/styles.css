@@ -670,9 +670,9 @@ footer p {
     text-align: center;
 }
 
-.post-view .content .latex-fig figcaption {
+/* .post-view .content .latex-fig figcaption {
     font-weight: bold;
-}
+} */
 
 .post-view .content .latex-fig figcaption::before {
     content: "Figure " counter(fig-counter) ": ";
