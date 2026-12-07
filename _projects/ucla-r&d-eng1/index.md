@@ -61,10 +61,12 @@ The ALCT electronics board (ALCT Board) provides readout for the anode wires.
 The ALCT Board has an FPGA module on-board that does pre-processing of the incoming data including the clustering algorithm to find the tracks. Additional processing is done using the latency of the signals from the anode wires to deduce more accurate timing data. This data is then combined with data from the cathodes to detect events.
 
 # ME0 OH Acceptance Testing
+## Teststand
 {% include figure.html images="ucla_teststand_w_labels.png" height="400" caption="Picture of the ME0 OptoHybrid (OH) teststand at UCLA. Not pictured here: Outgoing table for packing and shipping boards to CERN Storage cabinets with locks for PCB’s and misc. lab supplies" %}
 
 I set up the lab room pictured above with the help of my colleagues at UCLA. I procurred and set up lab equipment and parts, including but not limited to ESD mats and wristbands, desktop computers, power supplies, a digital microscope, power cables, fiber optic cables, and wiring. I installed the ESD mats - grounding them to outlets - and set up the power cables and fiber optics with cable ties to manage clutter.
 
+## Testing
 Before testing began we outlined clear and comprehensive acceptance criteria:
 1. Visual inspection w/ microscope
 2. No electrical "shorts" on 1.5V or 2.5V power, measured using a multi-meter
@@ -77,8 +79,24 @@ Before testing began we outlined clear and comprehensive acceptance criteria:
   - ADC measurements (voltage, current, temperature)
   - Power cycling w/ programmable PWR supply (50 power cycles)
 
-I automated all electrical tests using python scripts - 1 for QUESO testing, 1 for GEB tests, and 1 for power cycling (also on the GEB). Completed results would be uploaded to a database by test batch (8 boards), and we kept physical, paper logs in the lab that we would fill out during each test to keep track of boards that passed or not by serial numbers.
+I automated all electrical tests using python scripts - 1 for QUESO testing, 1 for GEB tests, and 1 for power cycling (also on the GEB). Completed results would be uploaded to a database by test batch (8 boards), and we kept physical, paper logs in the lab that we would fill out during each test to keep track of boards that passed or not by serial numbers. We (myself, a post-doc, and 2-3 undergraduate and recent grads) tested around 1300 PCBs all together, taking turns in shifts to maximize the number of tests we could run in a day, since the tests took around 4 hours to complete.
 
+During the course of our tests, we found a few somewhat serious issues that we were able to resolve:
+
+### 1. Some lpGBT chips didn't configure when powered on
+
+We initially noticed the issue when a small amount of boards would fail the power cycle test, intermittently failing to configure when powered on, and some that would never configure. These boards were marked as not meeting acceptance criteria and had to be remade, but we first needed to find the root cause. In order to debug the issue, I connected a high-speed oscilloscope with a differential probe to the power signals (micro-soldering leads onto a surface mount capacitor) on the GEB. We were then able to see that there were voltage spikes on the power rails going to the OH boards. We also noticed that the spikes were only present when using an older version of the bPOL DC-DC buck converter modules, and the newer version had a slow ramp period before turning on with minimal voltage spikes.
+
+Talking with the lpGBT team at CERN, we were told that the chips that are sensitive to voltage spikes likely had a small manufacturing defect so we had our PCB manufacturer replace these boards. But the issue still remained that there should not be these large voltage spikes, and we could not guarantee that only the newer bPOL version would be used. We tried several different configurations on the OH boards themselves by de-soldering/soldering resistors (also micro-soldering SMD components), as well as configurations on the GEB.This leads to the next issue:
+
+### 2. Bad bPOL configuration on the GEB
+The bPOL buck converter modules require an RC filter on the enable input for stability, and it turned out that the values on the GEB were too low. When we increased the component values of the RC filter, this slowed down the turn-on and produced the desired smooth power ramp up and down. It turned out that the RC filter did not meet the necessary time constant spec for the older bPOL modules but did for the newer modules. We chose a higher component values accordingly, that would satisfy both modules while not overly compensating and slowing down the power sequence too much. We contacted the team that is manufacturing the GEBs and they accepted the proposed new components into their design revisions.
+
+### 3. Etching defects from manufacturer
+During our visual inspection under the microscope, we found a large subset of boards had what appeared to be much thinner traces. We ended up accepting these boards since they functioned fine and passed all tests, and there were no obvious discontinuities in the copper thickness that could cause reflections and noise. However, a few boards had severe manufacturing defects such as cut traces and delamination, and a subset of PCBs had copper etching defects of jagged edges on the traces. Our original production batch was around 900 PCBs, and we had the manufacturer remake around 400 boards. For boards that didn't have lpGBT issues, we had our manufacturer re-ball and swap the lpGBT chips to the new boards.
+
+## Shipping
 {% include figure.html images="packing.png" height="400" caption="Diagram of proposed packaging scheme" %}
 
 We put a lot of thought and scrutiny into our shipping methods, because the last thing we wanted was for the boards to get damaged during international shipping, after doing extensive testing to guarantee these boards will operate for decades. Our initial scheme pictured above actually had a couple drawbacks that came up during talks with other CMS scientists and reviews. 1) The additional pink dissipative/resistive bags are redundant and could potentially decrease the effectivity of the ESD protective bags, which already have dissipative layers on the inside. 2) In order to ship upwards of 1000 boards, we needed to fit more boards in each box, especially since they were to be put in storage at CMS in the same boxes. So, we instead layered 3 sets of 8 boards horizontally, sandwitched by the pink protective, dissipative foam, in addition to pink foam lining the walls of the box.
+
