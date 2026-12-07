@@ -41,7 +41,7 @@ The GEM Electronics Board (GEB) is a base plate PCB that provides interconnects 
 ## ME0 OptoHybrid (OH), aka ASIAGO (ASIC And Gigabit Optics)
 {% include figure.html images="OH_diagram.png, me0_oh_top.png, me0_oh_bottom.png" height=300 caption="ME0 OptoHybrid (OH)/ASIAGO Board" sub_captions="Block diagram of ME0 OH, Top view of ME0 OH, Bottom view of ME0 OH. The VTRx+ is a small module that plugs into the OH" %}
 
-The OH board provides readout interfaces for six frontend VFAT ADC modules. It has two lpGBT ASICs configured as main (M) and secondary (S) chips, and a VTRx+ optical transceiver module. The VTRx+ has two uplinks (one for each lpGBT chips), and one downlink. Each lpGBT chip takes data from three VFAT modules and serializes it to be sent to the backend via the two VTRx+ uplinks. The main lpGBT chip connects to the VTRx+ downlink, and sends data in serial to the secondary chip.
+The OH board provides readout interfaces for six frontend VFAT ADC modules. It has two lpGBT ASICs configured as main (M) and secondary (S) chips, and a VTRx+ optical-electric transceiver module. The VTRx+ sends and receives data over fiber optic cables, using two uplinks (one for each lpGBT chips), and one downlink, in addition to converting between electrical and optical signals to/from the lpGBTs. Each lpGBT chip takes data from three VFAT modules and serializes it to be sent to the backend via the two VTRx+ uplinks. The main lpGBT chip receives data from the VTRx+ downlink, and sends it in serial to the secondary chip.
 
 ## Anode Local Charge Track (ALCT) Electronics Board
 ### Cathode Strip Chambers (CSC)
@@ -56,7 +56,19 @@ The ALCT electronics board (ALCT Board) provides readout for the anode wires.
 The ALCT Board has an FPGA module on-board that does pre-processing of the incoming data including the clustering algorithm to find the tracks. Additional processing is done using the latency of the signals from the anode wires to deduce more accurate timing data. This data is then combined with data from the cathodes to detect events.
 
 # ME0 OH Acceptance Testing
-
 {% include figure.html images="ucla_teststand_w_labels.png" height="400" caption="Picture of the ME0 OptoHybrid (OH) teststand at UCLA. Not pictured here: Outgoing table for packing and shipping boards to CERN Storage cabinets with locks for PCB’s and misc. lab supplies" %}
 
+I set up the lab room pictured above with the help of my colleagues at UCLA. I procurred and set up lab equipment and parts, including but not limited to ESD mats and wristbands, desktop computers, power supplies, a digital microscope, power cables, fiber optic cables, and wiring. I installed the ESD mats - grounding them to outlets - and set up the power cables and fiber optics with cable ties to manage clutter.
 
+Before testing began we outlined clear and comprehensive acceptance criteria:
+1. Visual inspection w/ microscope
+2. No electrical "shorts" on 1.5V or 2.5V power, measured using a multi-meter
+3. QUESO Testing
+  - Full-speed PRBS BER Test down to <10^-12 w/ FPGA loopback
+4. GEB Testing
+  - Communication with VFATs
+  - Downlink + Uplink BER Test down to <10^-12 w/ VFAT loopback (not full speed)
+  - VFAT (DAQ) measurements (noise, crosstalk, phase)
+  - ADC measurements (voltage, current, temperature)
+  - Power cycling w/ programmable PWR supply (50 power cycles)
+---

@@ -37,6 +37,7 @@ a {
 h1 {
     color: var(--text-color);
     font-size: calc(14px + 1.0vw); /* Base size of 20px, increases with viewport width */
+    margin-bottom: 10px;
 }
 h2 {
     color: var(--text-color);
