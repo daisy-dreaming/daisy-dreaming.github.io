@@ -100,5 +100,23 @@ During our visual inspection under the microscope, we found a large subset of bo
 ## Shipping
 {% include figure.html images="packing.png" height="400" caption="Diagram of proposed packaging scheme" %}
 
-We put a lot of thought and scrutiny into our shipping methods, because the last thing we wanted was for the boards to get damaged during international shipping, after doing extensive testing to guarantee these boards will operate for decades. Our initial scheme pictured above actually had a couple drawbacks that came up during talks with other CMS scientists and reviews. 1) The additional pink dissipative/resistive bags are redundant and could potentially decrease the effectivity of the ESD protective bags, which already have dissipative layers on the inside. 2) In order to ship upwards of 1000 boards, we needed to fit more boards in each box, especially since they were to be put in storage at CMS in the same boxes. So, we instead layered 3 sets of 8 boards horizontally, sandwitched by the pink protective, dissipative foam, in addition to pink foam lining the walls of the box.
+We put a lot of thought and scrutiny into our shipping methods, because the last thing we wanted was for the boards to get damaged during international shipping, after doing extensive testing to guarantee these boards will operate for decades. Our initial scheme pictured above actually had a couple drawbacks that came up during talks with other CMS scientists for reviews. 1) The additional pink dissipative/resistive bags are redundant and could potentially decrease the effectivity of the ESD protective bags, which already have dissipative layers on the inside. 2) In order to ship upwards of 1000 boards, we needed to fit more boards in each box, especially since they were to be put in storage at CMS in the same boxes. So, we instead layered 3 sets of 8 boards horizontally instead of vertically, sandwitched by layers of pink protective, dissipative foam, in addition to pink foam lining the walls of the box.
+
+# Firmware
+
+Another responsibility of mine was contributing to the backend firmware, as well as maintaining our local firmware that we used for testing with the QUESO boards, in addition to the QUESO's FPGA firmware (3 FPGAs on each QUESO board).
+
+## S-Bit Injection Module for Backend
+
+One of my most significant tasks for the backend firmware was implementing a module that could inject S-bit data from the computer (software), bypassing the incoming data from the electronics and allowing for testing the clustering and segment-finding firmware without needing access to a GEM scintillator/detector or particle (radiation) source.
+
+S-bits are a subset of the full data, created by taking the OR of neighboring channels. This reduction in data allows is why S-bits are used for triggering, and the full data is only sent when I trigger is set off. The segment finding algorithm uses a clustering algorithm for each layer, then finds possible tracks across the multiple layers, where clusters align on at least 4/6 layers. To increase speed and decrease computations, the clusters and tracks are found by matching to a set of pre-determined patterns. 
+
+{% include figure.html images="dataflow.svg, chamber-tracks.svg" height="400" caption="Segment finding" subcaptions="Diagram of the data flow for the segment finding algorithm in the backend, Diagram showing an example particle trajectory with the affected channel strips highlighted" %}
+
+I used a set of FIFOs (First-In-First-Out Buffer, a.k.a. Queue, or Ring Buffer) to buffer the data coming from software, dedicating one FIFO to each VFAT. Once all data has been written to the FIFOs (depth of up to 512 consecutive events), the data is read out in-sync, and a MUX switches to the FIFO data to inject into the clusterizer module. The software interfaces with the firmware through access to registers on the FPGA. Two registers (MSB & LSB) store the raw data for a single VFAT (64 S-bits), and an additional register stores all the control signals, including OH-VFAT selection, R/W enables, empty & full flags (OR-ed accross all FIFOs), and data count. We used a python script to test the firmware, taking simulation data from a file, injecting the data, then reading back the clusters and checking that they match the expected clusters.
+
+{% include figure.html images="S-bit Injection Schematic.svg" height="400" caption="Block diagram of S-bit injection firmware/software" %}
+
+## XOR Bitmask Encryption for QUESO Testing
 
