@@ -118,5 +118,13 @@ I used a set of FIFOs (First-In-First-Out Buffer, a.k.a. Queue, or Ring Buffer) 
 
 {% include figure.html images="S-bit Injection Schematic.svg" height="400" caption="Block diagram of S-bit injection firmware/software" %}
 
-## XOR Bitmask Encryption for QUESO Testing
+## XOR Bitmask Encryption, and crosstalk test on QUESO
 
+The way we previously performed the loopback BER test on the QUESO boards had a few minor, potential drawbacks. The data coming from the backend is sent to the QUESO board via the downlink e-links (to the VFATs nominally), and the FPGA copies this data, byte-by-byte onto all e-links as inputs to the lpGBTs. This opens up a vulnerability to false-positive type errors, if one e-link is not functioning correctly but a short could potentially still mask the problem, or if there is crosstalk (data from adjacent pins shows up due to coupling) but we wouldn't be able to tell since the same data is sent on all e-links anyway.
+
+In order to definitively test that none of these potential flaws are present, we decided to add a unique encryption to each e-link by applying unique XOR bitmask to each e-link, such that all the bytes being sent are different accross all the e-links on an OH. The bitmask formula is shown bellow, $B_{mask}$ is the bitmask which is one byte long, $N_{FPGA}$ is the FGPA ID (0 - 2), $N_{VFAT}$ is the VFAT ID (0, or 1), $N_{GBT}$ is the GBT number (0 = M, 1 = S), and $N_{elink}$ is the e-link number (0 - 9).
+
+$$
+D_{enc}[7\ldots 0] = D[7\ldots 0] XOR B_{mask}[7...0] \\
+B_{mask} = 64\cdot N_{FPGA} +  16\cdot N_{VFAT} + 9\cdot N_{GBT} + N_{elink}
+$$
