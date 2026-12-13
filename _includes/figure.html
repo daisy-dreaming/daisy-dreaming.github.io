@@ -1,5 +1,5 @@
-{% assign image_paths = include.images | split: ", " %}
-{% assign sub_captions = include.sub_captions | split: ", " %}
+{% assign image_paths = include.images | split: "; " %}
+{% assign sub_captions = include.sub_captions | split: "; " %}
 {% assign gallery_height = include.height | default: "300" %}
 
 <figure class="latex-fig">

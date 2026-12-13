@@ -24,11 +24,11 @@ main-image: /ucla_teststand.jpg
 # Background
 ## CMS, Gas-Electron-Multiplier (GEM) Detectors, and ME0 Overview
 
-{% include figure.html images="cms_cross-section.png, me0_stack.png" height="400" caption="CMS ME0 Detector System Overview [pictures sourced from CMS documentation]" sub_captions="Cross-section of CMS, ME0 Detector Stack" height="300" %}
+{% include figure.html images="cms_cross-section.png; me0_stack.png" height="400" caption="CMS ME0 Detector System Overview [pictures sourced from CMS documentation]" sub_captions="Cross-section of CMS; ME0 Detector Stack" height="300" %}
 
 The ME0 detector is the most far forward of its class of Gas Electron Multipliers (GEM), meaning it is the closest detector to the beamline within the endcaps. Its addition is part of the LHC High Luminocity (LHC-HL) upgrades. One stack consists of six layers of GEM scintilators and electronic boards, and each endcap has 18 petals.
 
-{% include figure.html images="gem_electron_microscope.png, gem_hole.png" height="400" caption="GEM Foil Architecture [pictures sourced from CMS documentation]" sub_captions="Scanning Electron Microscope (SEM) picture of GEM foil, Rendering of GEM foil hole" %}
+{% include figure.html images="gem_electron_microscope.png; gem_hole.png" height="400" caption="GEM Foil Architecture [pictures sourced from CMS documentation]" sub_captions="Scanning Electron Microscope (SEM) picture of GEM foil; Rendering of GEM foil hole" %}
 
 A single GEM layer is a metal foil at High Voltage (HV) with microscopic perforations which concentrate the electric field. When a charged particle passes through the detector it ionizes the gas inside the chamber and the electrons produced by ionization travel through the holes and multiply due to the high E field. A typical GEM detector consists of a drift cathode (solid metal foil), three GEM foils at decreasing HV levels to move the electrons towards the Readout Board (nominally at GND) consisting of traces which pick up the signal through induction and are then amplified and read out as discrete channels by an Analog-to-Digital Converter (ADC).
 
@@ -39,7 +39,7 @@ A single GEM layer is a metal foil at High Voltage (HV) with microscopic perfora
 The GEM Electronics Board (GEB) is a base plate PCB that provides interconnects for the ME0 OptoHybrid (OH) boards and VFAT ADC modules, and power from the bPOL DC-DC converters. The GEB is split into a Narrow and Wide panel, with each panel hosting 2 OH modules, 12 ADC modules, and 3 DC-DC modules (1.2VD, 1.2VA, and 2.5V).
 
 ## ME0 OptoHybrid (OH), aka ASIAGO (ASIC And Gigabit Optics)
-{% include figure.html images="OH_diagram.png, me0_oh_top.png, me0_oh_bottom.png" height=300 caption="ME0 OptoHybrid (OH)/ASIAGO Board" sub_captions="Block diagram of ME0 OH, Top view of ME0 OH, Bottom view of ME0 OH. The VTRx+ is a small module that plugs into the OH" %}
+{% include figure.html images="OH_diagram.png; me0_oh_top.png; me0_oh_bottom.png" height=300 caption="ME0 OptoHybrid (OH)/ASIAGO Board" sub_captions="Block diagram of ME0 OH; Top view of ME0 OH; Bottom view of ME0 OH. The VTRx+ is a small module that plugs into the OH" %}
 
 The OH board provides readout interfaces for six frontend VFAT ADC modules, featuring two lpGBT ASICs configured as a main (M) and secondary (S) chip, and a VTRx+ optical-electric transceiver module. The VTRx+ sends and receives data over fiber optic cables, using two uplinks (one for each lpGBT chips), and one downlink, in addition to converting between electrical and optical signals to/from the lpGBTs. Each lpGBT chip takes data from three VFAT modules and serializes it to be sent to the backend via the two VTRx+ uplinks. For each VFAT module that the lpGBT is connected to, there are 9 data input electrical links (e-links) from the VFAT (8 for data, and one trigger). For ouputs going to the VFAT, there is one data e-link that is used for sending configuration data, along with a reset, and clock e-link. The main lpGBT chip receives data from the VTRx+ downlink, and sends it in serial to the secondary chip.
 
@@ -62,7 +62,7 @@ The ALCT electronics board (ALCT Board) provides the readout and does the proces
 
 # ME0 OH Acceptance Testing
 ## Teststand
-{% include figure.html images="ucla_teststand_w_labels.png" height="400" caption="Picture of the ME0 OptoHybrid (OH) teststand at UCLA. Not pictured here: Outgoing table for packing and shipping boards to CERN Storage cabinets with locks for PCB’s and misc. lab supplies" %}
+{% include figure.html images="ucla_teststand_w_labels.png" height="400" caption="Picture of the ME0 OptoHybrid (OH) teststand at UCLA. Not pictured here: Outgoing table for packing and shipping boards to CERN, Storage cabinets with locks for PCBs, and misc. lab supplies" %}
 
 I set up the lab room pictured above with the help of my colleagues at UCLA. I procurred and set up lab equipment and parts, including but not limited to ESD mats and wristbands, desktop computers, power supplies, a digital microscope, power cables, fiber optic cables, and wiring. I installed the ESD mats - grounding them to outlets - and set up the power cables and fiber optics with cable ties to manage clutter.
 
@@ -112,7 +112,7 @@ One of my most significant tasks for the backend firmware was implementing a mod
 
 S-bits are a subset of the full data, created by taking the OR of neighboring channels. This reduction in data allows is why S-bits are used for triggering, and the full data is only sent when I trigger is set off. The segment finding algorithm uses a clustering algorithm for each layer, then finds possible tracks across the multiple layers, where clusters align on at least 4/6 layers. To increase speed and decrease computations, the clusters and tracks are found by matching to a set of pre-determined patterns. 
 
-{% include figure.html images="dataflow.svg, chamber-tracks.svg" height="400" caption="Segment finding" subcaptions="Diagram of the data flow for the segment finding algorithm in the backend, Diagram showing an example particle trajectory with the affected channel strips highlighted" %}
+{% include figure.html images="dataflow.svg; chamber-tracks.svg" height="400" caption="Segment finding" subcaptions="Diagram of the data flow for the segment finding algorithm in the backend; Diagram showing an example particle trajectory with the affected channel strips highlighted" %}
 
 I used a set of FIFOs (First-In-First-Out Buffer, a.k.a. Queue, or Ring Buffer) to buffer the data coming from software, dedicating one FIFO to each VFAT. Once all data has been written to the FIFOs (depth of up to 512 consecutive events), the data is read out in-sync, and a MUX switches to the FIFO data to inject into the clusterizer module. The software interfaces with the firmware through access to registers on the FPGA. Two registers (MSB & LSB) store the raw data for a single VFAT (64 S-bits), and an additional register stores all the control signals, including OH-VFAT selection, R/W enables, empty & full flags (OR-ed accross all FIFOs), and data count. We used a python script to test the firmware, taking simulation data from a file, injecting the data, then reading back the clusters and checking that they match the expected clusters.
 
@@ -122,9 +122,35 @@ I used a set of FIFOs (First-In-First-Out Buffer, a.k.a. Queue, or Ring Buffer) 
 
 The way we previously performed the loopback BER test on the QUESO boards had a few minor, potential drawbacks. The data coming from the backend is sent to the QUESO board via the downlink e-links (to the VFATs nominally), and the FPGA copies this data, byte-by-byte onto all e-links as inputs to the lpGBTs. This opens up a vulnerability to false-positive type errors, if one e-link is not functioning correctly but a short could potentially still mask the problem, or if there is crosstalk (data from adjacent pins shows up due to coupling) but we wouldn't be able to tell since the same data is sent on all e-links anyway.
 
-In order to definitively test that none of these potential flaws are present, we decided to add a unique encryption to each e-link by applying unique XOR bitmask to each e-link, such that all the bytes being sent are different accross all the e-links on an OH. The bitmask formula is shown bellow, $B_{mask}$ is the bitmask which is one byte long, $N_{FPGA}$ is the FGPA ID (0 - 2), $N_{VFAT}$ is the VFAT ID (0, or 1), $N_{GBT}$ is the GBT number (0 = M, 1 = S), and $N_{elink}$ is the e-link number (0 - 9).
+In order to definitively test that none of these potential flaws are present, we decided to add a unique encryption to each e-link by applying unique XOR bitmask to each e-link, such that all the bytes being sent are different accross all the e-links on an OH. The bitmask formula is shown bellow, where $D$ is the loopback data, $B_{mask}$ is the bitmask ($[7\ldots 0]$ represents one byte of data), $N_{FPGA}$ is the FGPA ID (0 - 2), $N_{VFAT}$ is the VFAT ID (0, or 1), $N_{GBT}$ is the GBT number (0 = M, 1 = S), and $N_{elink}$ is the e-link number (0 - 9). 
 
 $$
 D_{enc}[7\ldots 0] = D[7\ldots 0] XOR B_{mask}[7...0] \\
 B_{mask} = 64\cdot N_{FPGA} +  16\cdot N_{VFAT} + 9\cdot N_{GBT} + N_{elink}
 $$
+
+There are 10 elinks for only two VFATs per OH, because two VFATs send a Start-of-Transmission (SOT) signal. In the QUESO firmware, the SOT elinks do not have a bitmask applied and the data is passed on as normal, since the SOT signals are ignored in actuality.
+
+This was the baseline for implementing the bitmask, but this did not go as smoothly as we hoped. When I tried to just add this, none of the data could be recovered in the backend for the BER test. This is due to a quirk in how the lpGBTs serialize the incoming data, that there can be an arbitrary bit shift for each e-link. This is already accounted for in the backend, but when adding the encryption I did not account for any rotation on the data received by the FPGAs before applying the encryption. To work around this, I added a second bit shift prior to decoding (by applying the same XOR bitmask), in addition to the original bit shift after. This way the bytes are decoded at an arbitrary bit rotation that aligns with what the QUESO FPGAs received, then rotated again to the correct orientation.
+
+In addition to the BER test with added encryption, we also added a dedicated crosstalk test, that would only loopback data on one e-link at a time, and search for data on any other channels. The QUESO boards communicate with the backend through a Raspberry Pi, over SPI. So, I added a SPI register for enabling a specific channel, and added a mux to select the loopback data for one channel and 0's for the rest, or all channels on.
+
+In our testing, we luckily never had these problems show up. Even when testing on a board where we intentionally shorted two adjacent pins together, both channels were still functional with no crosstalk. This is possible because each e-link uses differential signaling (one channel is inverted and the signal is measured using the difference across the two channels), which was resilient to the short. However, these additions gave us added certainty regarding the reliability of the boards.
+
+# Updating ALCT Board Teststand
+
+The old ALCT Board teststand used a Windows XP computer with a parallel port, and a custom PCB for interfacing with the FPGA over JTAG. The custom PCB buffers the single-ended parallel port signals and converts to differential signals. The teststand needs to be able to program the ALCT Board's FPGAs, and perform tests using boundary scans. The main loopback test that needs to be performed on the ALCT Boards also required a hand-soldered cable that converted a 40-pin ribbon cable to a 50-pin SCSI port, with specific, custom wiring. To update the teststand, I made two PCBs to update the system to use a Raspberry Pi.
+
+## FETA (Front-End Tester Adapter)
+This was a simple 2-layer PCB to replace the hand soldered cables, and allowed for the use of standard cables. The traces are impedence matched to 100 $\omega$ differential, and length matched.
+
+{% include figure.html images="feta_layout.png; feta_pic.jpg; feta_on_alct.jpg" height="400" caption="FETA PCB" subcaptions="Screenshot of the PCB layout, showing the wiring of the traces; Picture of the assembled FETA PCB; Picture of the FETA PCB attached to the ALCT, performing the loopback test" %}
+
+## CoTIJA  (Communication and Test Interface over JTAG for ALCT-board)
+{% include figure.html images="pihat_diagram.svg" height="400" caption="Block diagram of CoTIJA board" %}
+
+This PCB is a Pi-HAT that buffers single-ended to differential signals, and additionally has a 4-bit D-flip-flop that selects between multiple JTAG channels on the ALCT, for interfacing with the main FPGA module, or the "slow-control" FPGA on the ALCT Board itself. The flip flop is necessary because the ALCT board has a different voltage level than the RPi, so it is used to level-shift. This PCB was designed to replace the previous custom PCB that interfaced between the parallel port to the JTAG port.
+
+{% include figure.html images="cotija_angle.png; cotija_top.png; cotija_bottom.png" height="400" caption="CoTIJA PCB rendering" subcaptions="Angled view; Top view; Bottom view" %}
+
+Because some of the FPGAs on the ALCT are legacy chips, modern FPGA programs such as Vivado don't have capability to program or test the FPGAs using a boundary scan, hence the Windows XP computer remaining in use for so long. I wrote custom python software to "bit-bang" the JTAG protocal, including a state machine for the TAG controller. This allowed us to use previous test scripts, with just updating the lower level pin control to be compatible with the RPi.

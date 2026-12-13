@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 2189 1760" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;">
+    <g transform="matrix(1,0,0,1,-372,-361)">
+        <g transform="matrix(1,0,0,1,-13.3247,132.811)">
+            <g>
+                <g transform="matrix(1,0,0,1,-338.585,-440.475)">
+                    <rect x="839.163" y="1414.5" width="376.364" height="327.771" style="fill:rgb(171,1,1);stroke:black;stroke-width:12.5px;"/>
+                </g>
+                <g transform="matrix(1.20872,0,0,1.12366,-727.591,-643.103)">
+                    <text x="1050.23px" y="1576.78px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:51.914px;fill:white;">Raspberry</text>
+                    <g transform="matrix(51.9136,0,0,51.9136,1193.05,1630.4)">
+                    </g>
+                    <text x="1146.89px" y="1630.39px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:51.914px;fill:white;">Pi</text>
+                </g>
+            </g>
+        </g>
+        <g transform="matrix(9.44044e-17,1.5792,-1.68366,1.02222e-16,4056.41,-1876.86)">
+            <path d="M1677.72,1493.49L1717.61,1558.75L1637.83,1558.75L1677.72,1493.49Z" style="fill:none;stroke:black;stroke-width:7.66px;"/>
+        </g>
+        <g transform="matrix(1,0,0,1,-870.206,236.473)">
+            <g transform="matrix(50,0,0,50,2483.75,781.937)">
+            </g>
+            <text x="2314.24px" y="781.937px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:50px;">D[3…0]</text>
+        </g>
+        <g transform="matrix(0.999969,0.00787634,-0.00787634,0.999969,148.306,-499.081)">
+            <g>
+                <g transform="matrix(1.2793e-16,2.1445,-2.4832,1.50868e-16,5214.36,-1739.49)">
+                    <path d="M1677.72,1493.49L1717.61,1558.75L1637.83,1558.75L1677.72,1493.49Z" style="fill:none;stroke:black;stroke-width:5.39px;"/>
+                </g>
+                <g transform="matrix(0.926904,0,0,0.979159,-224.847,342.314)">
+                    <rect x="1662.97" y="1432.76" width="225.857" height="231.171" style="fill:none;stroke:black;stroke-width:13.11px;"/>
+                </g>
+            </g>
+        </g>
+        <g transform="matrix(-1,0,0,1,3643.69,-190.318)">
+            <g>
+                <g transform="matrix(1.2793e-16,2.1445,-2.4832,1.50868e-16,5881.95,-1742.12)">
+                    <path d="M1677.72,1493.49L1717.61,1558.75L1637.83,1558.75L1677.72,1493.49Z" style="fill:none;stroke:black;stroke-width:5.39px;"/>
+                </g>
+                <g transform="matrix(0.926904,0,0,0.979159,442.734,339.685)">
+                    <rect x="1662.97" y="1432.76" width="225.857" height="231.171" style="fill:none;stroke:black;stroke-width:13.11px;"/>
+                </g>
+            </g>
+        </g>
+        <g transform="matrix(1.57328,0,0,1,-1116.57,-207.937)">
+            <path d="M1558.02,1578.38L1649.26,1578.38" style="fill:none;stroke:black;stroke-width:9.48px;"/>
+        </g>
+        <g transform="matrix(1.31841,0,0,1,-860.396,-194.256)">
+            <path d="M1858.61,1537.68L1999.43,1537.68" style="fill:none;stroke:black;stroke-width:10.68px;"/>
+        </g>
+        <g transform="matrix(1.31841,0,0,1,-860.396,-227.329)">
+            <path d="M1858.61,1624.89L1999.43,1624.89" style="fill:none;stroke:black;stroke-width:10.68px;"/>
+        </g>
+        <g transform="matrix(1.01728,0,-4.27761e-15,1,-258.292,99.5308)">
+            <path d="M1858.61,1537.68L1999.43,1537.68" style="fill:none;stroke:black;stroke-width:12.39px;"/>
+        </g>
+        <g transform="matrix(1.01728,0,-4.27761e-15,1,-258.292,73.9837)">
+            <path d="M1858.61,1624.89L1999.43,1624.89" style="fill:none;stroke:black;stroke-width:12.39px;"/>
+        </g>
+        <g transform="matrix(4.42813,0,0,4.42813,-4636.47,-5389.11)">
+            <g transform="matrix(1.16149,0,0,1,-220.259,0)">
+                <g transform="matrix(13.1734,0,0,13.1734,1423.17,1357.33)">
+                </g>
+                <text x="1363.89px" y="1357.33px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:13.173px;">4-bit D-FF</text>
+            </g>
+        </g>
+        <g transform="matrix(4.42813,0,0,4.42813,-4639.73,-4853.26)">
+            <g transform="matrix(1.16149,0,0,1,-218.902,0)">
+                <text x="1355.48px" y="1357.33px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:13.173px;">Single-to-dif<tspan x="1425.57px " y="1357.33px ">f</tspan></text>
+            </g>
+            <g transform="matrix(1.16149,0,0,1,-222.678,0)">
+                <text x="1378.87px" y="1370.94px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:13.173px;">buf<tspan x="1396.98px 1400.64px " y="1370.94px 1370.94px ">fe</tspan>r</text>
+            </g>
+        </g>
+        <g transform="matrix(4.42813,0,0,4.42813,-4636.79,-4126.66)">
+            <g transform="matrix(1.16149,0,0,1,-219.108,0)">
+                <text x="1356.76px" y="1357.33px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:13.173px;">dif<tspan x="1370.47px 1374.13px " y="1357.33px 1357.33px ">f-</tspan>to-single</text>
+            </g>
+            <g transform="matrix(1.16149,0,0,1,-222.678,0)">
+                <g transform="matrix(13.1734,0,0,13.1734,1412.35,1370.94)">
+                </g>
+                <text x="1378.87px" y="1370.94px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:13.173px;">buf<tspan x="1396.98px 1400.64px " y="1370.94px 1370.94px ">fe</tspan>r</text>
+            </g>
+        </g>
+        <g transform="matrix(0.614417,0,-5.74889e-15,1,379.282,-178.561)">
+            <path d="M1775.83,1844.01L1554.89,1844.01" style="fill:none;stroke:black;stroke-width:15.06px;"/>
+        </g>
+        <g transform="matrix(0.992461,0,0,1.09937,-171.807,-655.423)">
+            <rect x="2379.88" y="1607.68" width="266.16" height="236.323" style="fill:rgb(190,190,190);stroke:black;stroke-width:11.94px;"/>
+        </g>
+        <g transform="matrix(0.972664,0,0,0.944945,-134.267,-320.04)">
+            <rect x="2410.62" y="1626.49" width="133.915" height="137.736" style="fill:rgb(255,141,211);stroke:black;stroke-width:13.04px;"/>
+        </g>
+        <g transform="matrix(1,0,0,1,-188.491,-397.983)">
+            <g transform="matrix(1.16149,0,0,1,-390.273,0)">
+                <g transform="matrix(33.3333,0,0,33.3333,2499.71,1694.36)">
+                </g>
+                <text x="2416.65px" y="1694.36px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:33.333px;">JT<tspan x="2451.55px 2473.78px " y="1694.36px 1694.36px ">AG</tspan></text>
+            </g>
+        </g>
+        <g transform="matrix(1,0,0,1,-272.427,-384.648)">
+            <g transform="matrix(1.16149,0,0,1,-403.665,0)">
+                <g transform="matrix(58.3333,0,0,58.3333,2658.4,1572.23)">
+                </g>
+                <text x="2499.58px" y="1572.23px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:58.333px;">FPGA</text>
+            </g>
+        </g>
+        <g transform="matrix(1,0,0,0.645222,-162.211,181.889)">
+            <path d="M2275.28,1707.77C2275.28,1707.77 2227.02,1722.37 2227.2,1626.49C2227.37,1530.61 2243.3,1317.87 2147.22,1327.64M2275.28,1707.77C2275.28,1707.77 2228.82,1694.76 2228.99,1790.63C2229.16,1886.51 2245.1,2099.25 2149.02,2089.48" style="fill:none;stroke:black;stroke-width:14.85px;"/>
+        </g>
+        <g transform="matrix(-0.760425,0,0,0.645222,2757.53,181.889)">
+            <path d="M2275.28,1707.77C2275.28,1707.77 2227.02,1722.37 2227.2,1626.49C2227.37,1530.61 2243.3,1317.87 2147.22,1327.64M2275.28,1707.77C2275.28,1707.77 2228.82,1694.76 2228.99,1790.63C2229.16,1886.51 2245.1,2099.25 2149.02,2089.48" style="fill:none;stroke:black;stroke-width:17.73px;"/>
+        </g>
+        <g transform="matrix(0.999696,0,0,1,-132.807,-426.904)">
+            <path d="M2246.56,1710.68L2343.97,1710.68" style="fill:none;stroke:black;stroke-width:12.5px;"/>
+        </g>
+        <g transform="matrix(1.27547,0,0,0.709216,-277.659,-33.1666)">
+            <rect x="1340.36" y="980.258" width="192.158" height="572.971" style="fill:none;stroke:black;stroke-width:12.11px;"/>
+        </g>
+        <g transform="matrix(3.84306,0,0,2.54711,-3966.02,-1958.83)">
+            <rect x="1340.36" y="980.258" width="192.158" height="572.971" style="fill:none;stroke:black;stroke-width:3.83px;"/>
+        </g>
+        <g transform="matrix(1.03694,-6.94722e-16,-1.34473e-15,1,-941.986,191.131)">
+            <path d="M2195.52,581.462L2289.43,581.462" style="fill:none;stroke:black;stroke-width:12.27px;"/>
+        </g>
+        <g transform="matrix(1.03694,0,0,1,-941.986,241.131)">
+            <path d="M2289.43,764.279L2195.52,764.279" style="fill:none;stroke:black;stroke-width:12.27px;"/>
+        </g>
+        <g transform="matrix(1,0,0,1,-876.93,208.035)">
+            <g transform="matrix(50,0,0,50,2536.95,683.736)">
+            </g>
+            <text x="2372.98px" y="683.736px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:50px;">Q[3...0]</text>
+        </g>
+        <g transform="matrix(1.85342,0,0,1,-3021.46,191.131)">
+            <path d="M2535.72,687.395L2588.26,687.395" style="fill:none;stroke:black;stroke-width:8.39px;"/>
+        </g>
+        <path d="M1027.25,1284.45L865.83,1284.45" style="fill:none;stroke:black;stroke-width:12.5px;"/>
+    </g>
+</svg>
