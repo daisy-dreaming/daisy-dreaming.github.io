@@ -112,11 +112,11 @@ One of my most significant tasks for the backend firmware was implementing a mod
 
 S-bits are a subset of the full data, created by taking the OR of neighboring channels. This reduction in data allows is why S-bits are used for triggering, and the full data is only sent when I trigger is set off. The segment finding algorithm uses a clustering algorithm for each layer, then finds possible tracks across the multiple layers, where clusters align on at least 4/6 layers. To increase speed and decrease computations, the clusters and tracks are found by matching to a set of pre-determined patterns. 
 
-{% include figure.html images="dataflow.svg; chamber-tracks.svg" height="400" caption="Segment finding" subcaptions="Diagram of the data flow for the segment finding algorithm in the backend; Diagram showing an example particle trajectory with the affected channel strips highlighted" %}
+{% include figure.html images="dataflow.svg; chamber-track.svg" height="400" caption="Segment finding" subcaptions="Diagram of the data flow for the segment finding algorithm in the backend; Diagram showing an example particle trajectory with the affected channel strips highlighted" %}
 
 I used a set of FIFOs (First-In-First-Out Buffer, a.k.a. Queue, or Ring Buffer) to buffer the data coming from software, dedicating one FIFO to each VFAT. Once all data has been written to the FIFOs (depth of up to 512 consecutive events), the data is read out in-sync, and a MUX switches to the FIFO data to inject into the clusterizer module. The software interfaces with the firmware through access to registers on the FPGA. Two registers (MSB & LSB) store the raw data for a single VFAT (64 S-bits), and an additional register stores all the control signals, including OH-VFAT selection, R/W enables, empty & full flags (OR-ed accross all FIFOs), and data count. We used a python script to test the firmware, taking simulation data from a file, injecting the data, then reading back the clusters and checking that they match the expected clusters.
 
-{% include figure.html images="S-bit Injection Schematic.svg" height="400" caption="Block diagram of S-bit injection firmware/software" %}
+{% include figure.html images="S-Bit Injection Schematic.svg" height="400" caption="Block diagram of S-bit injection firmware/software" %}
 
 ## XOR Bitmask Encryption, and crosstalk test on QUESO
 
