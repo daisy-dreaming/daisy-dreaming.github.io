@@ -125,8 +125,10 @@ The way we previously performed the loopback BER test on the QUESO boards had a 
 In order to definitively test that none of these potential flaws are present, we decided to add a unique encryption to each e-link by applying unique XOR bitmask to each e-link, such that all the bytes being sent are different accross all the e-links on an OH. The bitmask formula is shown bellow, where $D$ is the loopback data, $B_{mask}$ is the bitmask ($[7\ldots 0]$ represents one byte of data), $N_{FPGA}$ is the FGPA ID (0 - 2), $N_{VFAT}$ is the VFAT ID (0, or 1), $N_{GBT}$ is the GBT number (0 = M, 1 = S), and $N_{elink}$ is the e-link number (0 - 9). 
 
 $$
-D_{enc}[7\ldots 0] = D[7\ldots 0] XOR B_{mask}[7...0] \\
+\begin{aligned}
+D_{enc}[7\ldots 0] = D[7\ldots 0] \oplus B_{mask}[7...0] \\
 B_{mask} = 64\cdot N_{FPGA} +  16\cdot N_{VFAT} + 9\cdot N_{GBT} + N_{elink}
+\end{aligned}
 $$
 
 There are 10 elinks for only two VFATs per OH, because two VFATs send a Start-of-Transmission (SOT) signal. In the QUESO firmware, the SOT elinks do not have a bitmask applied and the data is passed on as normal, since the SOT signals are ignored in actuality.
