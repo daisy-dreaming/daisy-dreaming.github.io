@@ -125,13 +125,13 @@ The way we previously performed the loopback BER test on the QUESO boards had a 
 In order to definitively test that none of these potential flaws are present, we decided to add a unique encryption to each e-link by applying unique XOR bitmask to each e-link, such that all the bytes being sent are different accross all the e-links on an OH. The bitmask formula is shown bellow, where $D$ is the loopback data, $B_{mask}$ is the bitmask ($[7\ldots 0]$ represents one byte of data), $N_{FPGA}$ is the FGPA ID (0 - 2), $N_{VFAT}$ is the VFAT ID (0, or 1), $N_{GBT}$ is the GBT number (0 = M, 1 = S), and $N_{elink}$ is the e-link number (0 - 9). 
 
 $$
-\begin{aligned}
+\begin{gather}
 D_{enc}[7\ldots 0] = D[7\ldots 0] \oplus B_{mask}[7...0] \\
 B_{mask} = 64\cdot N_{FPGA} +  16\cdot N_{VFAT} + 9\cdot N_{GBT} + N_{elink}
-\end{aligned}
+\end{gather}
 $$
 
-There are 10 elinks for only two VFATs per OH, because two VFATs send a Start-of-Transmission (SOT) signal. In the QUESO firmware, the SOT elinks do not have a bitmask applied and the data is passed on as normal, since the SOT signals are ignored in actuality.
+There are 10 elinks for only two VFATs per OH, because two VFATs send a Start-of-Transmission (SOT) signal. In the QUESO firmware, the SOT elinks do not have a bitmask applied and the data is passed on as normal, since the SOT signals are largely ignored in the bac.
 
 This was the baseline for implementing the bitmask, but this did not go as smoothly as we hoped. When I tried to just add this, none of the data could be recovered in the backend for the BER test. This is due to a quirk in how the lpGBTs serialize the incoming data, that there can be an arbitrary bit shift for each e-link. This is already accounted for in the backend, but when adding the encryption I did not account for any rotation on the data received by the FPGAs before applying the encryption. To work around this, I added a second bit shift prior to decoding (by applying the same XOR bitmask), in addition to the original bit shift after. This way the bytes are decoded at an arbitrary bit rotation that aligns with what the QUESO FPGAs received, then rotated again to the correct orientation.
 
