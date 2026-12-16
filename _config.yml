@@ -24,7 +24,7 @@ profile_image: ./assets/images/profile-image/IMG_1995.JPG
 
 # Link your resume
 # You can place your resume in assets/resume/{resume.pdf or add external link such as pdf saved in google drive 
-resume-url: ./assets/resume/daisy_gotler_resume.pdf
+resume-url: /assets/resume/daisy_gotler_resume.pdf
 
 
 # Set up external links - this will show up as small icons next to your name.

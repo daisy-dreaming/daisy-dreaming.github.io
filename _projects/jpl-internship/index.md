@@ -18,7 +18,7 @@ main-image: /pcb_w_antenna.jpg
 # Background
 The purpose of this project, was to create a prototype PCB for a Radar transceiver that will be used to perform Pulsed-Radar Tomography on asteroids from a satellite. The design constraints were that it needed to be low power, and needed to use flight-safe components which limited selection of FPGAs and ADCs (analog-to-digital converter). This board features a MicroSemi FPGA, an ADC, a voltage-controlled crystal oscillator (VCXO), an Arduino nano, and a loop antenna.
 
-{% include figure.html images="diagram.png, pcb_3d_render.png" caption="Transceiver PCB" subcaptions="Block diagram of transceiver PCB; 3D rendering of PCB" height=400 %}
+{% include figure.html images="diagram.png; pcb_3d_render.png" caption="Transceiver PCB" subcaptions="Block diagram of transceiver PCB; 3D rendering of PCB" height=400 %}
 
 # Design & Functionality
 I did the schematic capture and PCB layout in Altium. The traces between the ADC and FPGA are length-matched and impedence-controlled to 100 $\Omega$ differential. LDO (low dropout) voltage regulators were used to produce the necessary power levels for the ADC, FPGA, and Arduino Nano. The ADC has a large copper pad in the center with vias connecting to other layers inside the board, to dissipate heat.
