@@ -126,7 +126,7 @@ In order to definitively test that none of these potential flaws are present, we
 
 $$
 \begin{gather}
-D_{enc}[7\ldots 0] = D[7\ldots 0] \oplus B_{mask}[7...0] \\
+D_{enc}[7\ldots 0] = D[7\ldots 0] \oplus B_{mask}[7\ldots 0] \\
 B_{mask} = 64\cdot N_{FPGA} +  16\cdot N_{VFAT} + 9\cdot N_{GBT} + N_{elink}
 \end{gather}
 $$
@@ -144,7 +144,7 @@ In our testing, we luckily never had these problems show up. Even when testing o
 The old ALCT Board teststand used a Windows XP computer with a parallel port, and a custom PCB for interfacing with the FPGA over JTAG. The custom PCB buffers the single-ended parallel port signals and converts to differential signals. The teststand needs to be able to program the ALCT Board's FPGAs, and perform tests using boundary scans. The main loopback test that needs to be performed on the ALCT Boards also required a hand-soldered cable that converted a 40-pin ribbon cable to a 50-pin SCSI port, with specific, custom wiring. To update the teststand, I made two PCBs to update the system to use a Raspberry Pi.
 
 ## FETA (Front-End Tester Adapter)
-This was a simple 2-layer PCB to replace the hand soldered cables, and allowed for the use of standard cables. The traces are impedence matched to 100 $\omega$ differential, and length matched.
+This was a simple 2-layer PCB to replace the hand soldered cables, and allowed for the use of standard cables. The traces are impedence matched to 100 $\Omega$ differential, and length matched.
 
 {% include figure.html images="feta_layout.png; feta_pic.jpg; feta_on_alct.jpg" height="400" caption="FETA PCB" subcaptions="Screenshot of the PCB layout, showing the wiring of the traces; Picture of the assembled FETA PCB; Picture of the FETA PCB attached to the ALCT, performing the loopback test" %}
 
