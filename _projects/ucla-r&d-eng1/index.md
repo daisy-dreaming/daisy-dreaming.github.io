@@ -112,7 +112,7 @@ One of my most significant tasks for the backend firmware was implementing a mod
 
 S-bits are a subset of the full data, created by taking the OR of neighboring channels. This reduction in data allows is why S-bits are used for triggering, and the full data is only sent when I trigger is set off. The segment finding algorithm uses a clustering algorithm for each layer, then finds possible tracks across the multiple layers, where clusters align on at least 4/6 layers. To increase speed and decrease computations, the clusters and tracks are found by matching to a set of pre-determined patterns. 
 
-{% include figure.html images="dataflow.svg; chamber-track.svg" height="400" caption="Segment finding" subcaptions="Diagram of the data flow for the segment finding algorithm in the backend; Diagram showing an example particle trajectory with the affected channel strips highlighted" %}
+{% include figure.html images="dataflow.svg; chamber-track.svg" height="400" caption="Segment finding" sub_captions="Diagram of the data flow for the segment finding algorithm in the backend; Diagram showing an example particle trajectory with the affected channel strips highlighted" %}
 
 I used a set of FIFOs (First-In-First-Out Buffer, a.k.a. Queue, or Ring Buffer) to buffer the data coming from software, dedicating one FIFO to each VFAT. Once all data has been written to the FIFOs (depth of up to 512 consecutive events), the data is read out in-sync, and a MUX switches to the FIFO data to inject into the clusterizer module. The software interfaces with the firmware through access to registers on the FPGA. Two registers (MSB & LSB) store the raw data for a single VFAT (64 S-bits), and an additional register stores all the control signals, including OH-VFAT selection, R/W enables, empty & full flags (OR-ed accross all FIFOs), and data count. We used a python script to test the firmware, taking simulation data from a file, injecting the data, then reading back the clusters and checking that they match the expected clusters.
 
@@ -146,13 +146,13 @@ The old ALCT Board teststand used a Windows XP computer with a parallel port, an
 ## FETA (Front-End Tester Adapter)
 This was a simple 2-layer PCB to replace the hand soldered cables, and allowed for the use of standard cables. The traces are impedence matched to 100 $\Omega$ differential, and length matched.
 
-{% include figure.html images="feta_layout.png; feta_pic.jpg; feta_on_alct.jpg" height="400" caption="FETA PCB" subcaptions="Screenshot of the PCB layout, showing the wiring of the traces; Picture of the assembled FETA PCB; Picture of the FETA PCB attached to the ALCT, performing the loopback test" %}
+{% include figure.html images="feta_layout.png; feta_pic.jpg; feta_on_alct.jpg" height="400" caption="FETA PCB" sub_captions="Screenshot of the PCB layout, showing the wiring of the traces; Picture of the assembled FETA PCB; Picture of the FETA PCB attached to the ALCT, performing the loopback test" %}
 
 ## CoTIJA  (Communication and Test Interface over JTAG for ALCT-board)
 {% include figure.html images="pihat_diagram.svg" height="400" caption="Block diagram of CoTIJA board" %}
 
 This PCB is a Pi-HAT that buffers single-ended to differential signals, and additionally has a 4-bit D-flip-flop that selects between multiple JTAG channels on the ALCT, for interfacing with the main FPGA module, or the "slow-control" FPGA on the ALCT Board itself. The flip flop is necessary because the ALCT board has a different voltage level than the RPi, so it is used to level-shift. This PCB was designed to replace the previous custom PCB that interfaced between the parallel port to the JTAG port.
 
-{% include figure.html images="cotija_angle.png; cotija_top.png; cotija_bottom.png" height="400" caption="CoTIJA PCB rendering" subcaptions="Angled view; Top view; Bottom view" %}
+{% include figure.html images="cotija_angle.png; cotija_top.png; cotija_bottom.png" height="400" caption="CoTIJA PCB rendering" sub_captions="Angled view; Top view; Bottom view" %}
 
 Because some of the FPGAs on the ALCT are legacy chips, modern FPGA programs such as Vivado don't have capability to program or test the FPGAs using a boundary scan, hence the Windows XP computer remaining in use for so long. I wrote custom python software to "bit-bang" the JTAG protocal, including a state machine for the TAG controller. This allowed us to use previous test scripts, with just updating the lower level pin control to be compatible with the RPi.
