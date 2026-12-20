@@ -13,6 +13,7 @@ main-image: /pump_diagram_long.png
 ---
 
 ---
+
 # Background
 
 For my internship at Argonne Lab, I was working with Sanza Kazadi, who's startup was partnered with the lab. His company, Kazadi Enterprises had an existing "entro-chemical" system that he was developing to use for heat-pump applications, such as for AC, refrigeration, or heating. 

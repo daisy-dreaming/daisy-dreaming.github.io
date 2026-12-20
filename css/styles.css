@@ -643,6 +643,7 @@ footer p {
     padding: 0 50px;
     border-radius: 10px;
     counter-reset: fig-counter;
+    counter-reset: subfig-counter;
 }
  
 .post-view .content .image-gallery {
