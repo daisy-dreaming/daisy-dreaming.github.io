@@ -690,7 +690,13 @@ footer p {
     width: 100%;
     gap: 10px   
 }
-
+.post-view .content .subfig-row img {
+    max-height: var(--gallery-height); 
+    width: auto; 
+    max-width: 100%;
+    object-fit: contain;
+    align-self: flex-start;
+}
 .post-view .content .latex-subfig {
     counter-increment: subfig-counter;
     flex: 1 1 200px;
@@ -698,13 +704,13 @@ footer p {
     text-align: center;
 }
 
-.post-view .content .latex-subfig img {
+/* .post-view .content .latex-subfig img {
     max-height: var(--gallery-height); 
     width: auto; 
     max-width: 100%;
     object-fit: contain;
     align-self: flex-start;
-}
+} */
 
 .post-view .content .latex-subfig figcaption {
     font-weight: normal;
