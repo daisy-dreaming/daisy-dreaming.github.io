@@ -24,11 +24,11 @@ main-image: /ucla_teststand.jpg
 # Background
 ## CMS, Gas-Electron-Multiplier (GEM) Detectors, and ME0 Overview
 
-{% include figure.html images="cms_cross-section.png; me0_stack.png" height=300 caption="CMS ME0 Detector System Overview [pictures sourced from CMS documentation]" sub_captions="Cross-section of CMS; ME0 Detector Stack" height="300" %}
+{% include figure.html images="cms_cross-section.png; me0_stack.png" height="300px" caption="CMS ME0 Detector System Overview [pictures sourced from CMS documentation]" sub_captions="Cross-section of CMS; ME0 Detector Stack" height="300" %}
 
 The ME0 detector is the most far forward of its class of Gas Electron Multipliers (GEM), meaning it is the closest detector to the beamline within the endcaps. Its addition is part of the LHC High Luminocity (LHC-HL) upgrades. One stack consists of six layers of GEM scintilators and electronic boards, and each endcap has 18 petals.
 
-{% include figure.html images="gem_electron_microscope.png; gem_hole.png" height=300 caption="GEM Foil Architecture [pictures sourced from CMS documentation]" sub_captions="Scanning Electron Microscope (SEM) picture of GEM foil; Rendering of GEM foil hole" %}
+{% include figure.html images="gem_electron_microscope.png; gem_hole.png" height="300px" caption="GEM Foil Architecture [pictures sourced from CMS documentation]" sub_captions="Scanning Electron Microscope (SEM) picture of GEM foil; Rendering of GEM foil hole" %}
 
 A single GEM layer is a metal foil at High Voltage (HV) with microscopic perforations which concentrate the electric field. When a charged particle passes through the detector it ionizes the gas inside the chamber and the electrons produced by ionization travel through the holes and multiply due to the high E field. A typical GEM detector consists of a drift cathode (solid metal foil), three GEM foils at decreasing HV levels to move the electrons towards the Readout Board (nominally at GND) consisting of traces which pick up the signal through induction and are then amplified and read out as discrete channels by an Analog-to-Digital Converter (ADC).
 
@@ -39,7 +39,7 @@ A single GEM layer is a metal foil at High Voltage (HV) with microscopic perfora
 The GEM Electronics Board (GEB) is a base plate PCB that provides interconnects for the ME0 OptoHybrid (OH) boards and VFAT ADC modules, and power from the bPOL DC-DC converters. The GEB is split into a Narrow and Wide panel, with each panel hosting 2 OH modules, 12 ADC modules, and 3 DC-DC modules (1.2VD, 1.2VA, and 2.5V).
 
 ## ME0 OptoHybrid (OH), aka ASIAGO (ASIC And Gigabit Optics)
-{% include figure.html images="OH_diagram.png; me0_oh_top.png; me0_oh_bottom.png" height=300 caption="ME0 OptoHybrid (OH)/ASIAGO Board" sub_captions="Block diagram of ME0 OH; Top view of ME0 OH; Bottom view of ME0 OH. The VTRx+ is a small module that plugs into the OH" %}
+{% include figure.html images="OH_diagram.png; me0_oh_top.png; me0_oh_bottom.png" height="300px" caption="ME0 OptoHybrid (OH)/ASIAGO Board" sub_captions="Block diagram of ME0 OH; Top view of ME0 OH; Bottom view of ME0 OH. The VTRx+ is a small module that plugs into the OH" %}
 
 The OH board provides readout interfaces for six frontend VFAT ADC modules, featuring two lpGBT ASICs configured as a main (M) and secondary (S) chip, and a VTRx+ optical-electric transceiver module. The VTRx+ sends and receives data over fiber optic cables, using two uplinks (one for each lpGBT chips), and one downlink, in addition to converting between electrical and optical signals to/from the lpGBTs. Each lpGBT chip takes data from three VFAT modules and serializes it to be sent to the backend via the two VTRx+ uplinks. For each VFAT module that the lpGBT is connected to, there are 9 data input electrical links (e-links) from the VFAT (8 for data, and one trigger). For ouputs going to the VFAT, there is one data e-link that is used for sending configuration data, along with a reset, and clock e-link. The main lpGBT chip receives data from the VTRx+ downlink, and sends it in serial to the secondary chip.
 
@@ -56,13 +56,13 @@ CSCs are another detector type used in CMS, that actually predates the GEM detec
 ALCTs are the processing method that finds clusters and reconstructs particle trajectories across the multiple layers of CSC detectors' anode wires, along with timing data.
 
 
-{% include figure.html images="alct_w_labels.png" height=300 caption="Picture of the ALCT board" %}
+{% include figure.html images="alct_w_labels.png" height="300px" caption="Picture of the ALCT board" %}
 
 The ALCT electronics board (ALCT Board) provides the readout and does the processing for the anode wires. The ALCT Board has an FPGA module on-board that does pre-processing of the incoming data including the clustering algorithm to find the tracks. Additional processing is done using the latency of the signals from the anode wires to deduce more accurate timing data. This data is then combined with data from the cathodes to detect events.
 
 # ME0 OH Acceptance Testing
 ## Teststand
-{% include figure.html images="ucla_teststand_w_labels.png" height=300 caption="Picture of the ME0 OptoHybrid (OH) teststand at UCLA. Not pictured here: Outgoing table for packing and shipping boards to CERN, Storage cabinets with locks for PCBs, and misc. lab supplies" %}
+{% include figure.html images="ucla_teststand_w_labels.png" height="300px" caption="Picture of the ME0 OptoHybrid (OH) teststand at UCLA. Not pictured here: Outgoing table for packing and shipping boards to CERN, Storage cabinets with locks for PCBs, and misc. lab supplies" %}
 
 I set up the lab room pictured above with the help of my colleagues at UCLA. I procurred and set up lab equipment and parts, including but not limited to ESD mats and wristbands, desktop computers, power supplies, a digital microscope, power cables, fiber optic cables, and wiring. I installed the ESD mats - grounding them to outlets - and set up the power cables and fiber optics with cable ties to manage clutter.
 
@@ -92,13 +92,13 @@ Talking with the lpGBT team at CERN, we were told that the chips that are sensit
 ### 2. Bad bPOL configuration on the GEB
 The bPOL buck converters required an RC filter on the enable input for stability, and it turned out that the values on the GEB were too low. When we increased the component values of the RC filter, this slowed down the turn-on and produced the desired smooth power ramp up and down, without needing a slower power supply. It turned out that the RC filter did not meet the necessary time constant spec for the older bPOL modules but did for the newer modules. We chose a higher component values accordingly, that would satisfy both modules while not overly compensating and slowing down the power sequence too much. We contacted the team that is manufacturing the GEBs and they accepted the proposed new components into their design revisions. We also switched to a programmable power supply for our power-cycle test, since it was more reliable than our relay board and it could be programmed to slowly ramp up/down the voltages for an added protection for the lpGBTs.
 
-{% include figure.html images="scope.jpg" height=300 caption="Oscilloscope plot using the programmable power supply. Green - 8V input power, Blue - 1.2V enable signal, Yellow - 1.2V output" %}
+{% include figure.html images="scope.jpg" height="300px" caption="Oscilloscope plot using the programmable power supply. Green - 8V input power, Blue - 1.2V enable signal, Yellow - 1.2V output" %}
 
 ### 3. Etching defects from manufacturer
 During our visual inspection under the microscope, we found a large subset of boards had what appeared to be much thinner traces. We ended up accepting these boards since they functioned fine and passed all tests, and there were no obvious discontinuities in the copper thickness that could cause reflections and noise. However, a few boards had severe manufacturing defects such as cut traces and delamination, and a subset of PCBs had copper etching defects of jagged edges on the traces. Our original production batch was around 900 PCBs, and we had the manufacturer remake around 400 boards. For boards that didn't have lpGBT issues, we had our manufacturer re-ball and swap the lpGBT chips to the new boards.
 
 ## Shipping
-{% include figure.html images="packing.png" height=300 caption="Diagram of proposed packaging scheme" %}
+{% include figure.html images="packing.png" height="300px" caption="Diagram of proposed packaging scheme" %}
 
 We put a lot of thought and scrutiny into our shipping methods, because the last thing we wanted was for the boards to get damaged during international shipping, after doing extensive testing to guarantee these boards will operate for decades. Our initial scheme pictured above actually had a couple drawbacks that came up during talks with other CMS scientists for reviews. 1) The additional pink dissipative/resistive bags are redundant and could potentially decrease the effectivity of the ESD protective bags, which already have dissipative layers on the inside. 2) In order to ship upwards of 1000 boards, we needed to fit more boards in each box, especially since they were to be put in storage at CMS in the same boxes. So, we instead layered 3 sets of 8 boards horizontally instead of vertically, sandwitched by layers of pink protective, dissipative foam, in addition to pink foam lining the walls of the box.
 
@@ -112,11 +112,11 @@ One of my most significant tasks for the backend firmware was implementing a mod
 
 S-bits are a subset of the full data, created by taking the OR of neighboring channels. This reduction in data allows is why S-bits are used for triggering, and the full data is only sent when I trigger is set off. The segment finding algorithm uses a clustering algorithm for each layer, then finds possible tracks across the multiple layers, where clusters align on at least 4/6 layers. To increase speed and decrease computations, the clusters and tracks are found by matching to a set of pre-determined patterns. 
 
-{% include figure.html images="dataflow.svg; chamber-track.svg" height=300 caption="Segment finding" sub_captions="Diagram of the data flow for the segment finding algorithm in the backend; Diagram showing an example particle trajectory with the affected channel strips highlighted" %}
+{% include figure.html images="dataflow.svg; chamber-track.svg" height="300px" caption="Segment finding" sub_captions="Diagram of the data flow for the segment finding algorithm in the backend; Diagram showing an example particle trajectory with the affected channel strips highlighted" %}
 
 I used a set of FIFOs (First-In-First-Out Buffer, a.k.a. Queue, or Ring Buffer) to buffer the data coming from software, dedicating one FIFO to each VFAT. Once all data has been written to the FIFOs (depth of up to 512 consecutive events), the data is read out in-sync, and a MUX switches to the FIFO data to inject into the clusterizer module. The software interfaces with the firmware through access to registers on the FPGA. Two registers (MSB & LSB) store the raw data for a single VFAT (64 S-bits), and an additional register stores all the control signals, including OH-VFAT selection, R/W enables, empty & full flags (OR-ed accross all FIFOs), and data count. We used a python script to test the firmware, taking simulation data from a file, injecting the data, then reading back the clusters and checking that they match the expected clusters.
 
-{% include figure.html images="S-Bit Injection Schematic.svg" height=300 caption="Block diagram of S-bit injection firmware/software" %}
+{% include figure.html images="S-Bit Injection Schematic.svg" height="300px" caption="Block diagram of S-bit injection firmware/software" %}
 
 ## XOR Bitmask Encryption, and crosstalk test on QUESO
 
@@ -146,13 +146,13 @@ The old ALCT Board teststand used a Windows XP computer with a parallel port, an
 ## FETA (Front-End Tester Adapter)
 This was a simple 2-layer PCB to replace the hand soldered cables, and allowed for the use of standard cables. The traces are impedence matched to 100 $\Omega$ differential, and length matched.
 
-{% include figure.html images="feta_layout.png; feta_pic.jpg; feta_on_alct.jpg" height=300 caption="FETA PCB" sub_captions="Screenshot of the PCB layout, showing the wiring of the traces; Picture of the assembled FETA PCB; Picture of the FETA PCB attached to the ALCT, performing the loopback test" %}
+{% include figure.html images="feta_layout.png; feta_pic.jpg; feta_on_alct.jpg" height="300px" caption="FETA PCB" sub_captions="Screenshot of the PCB layout, showing the wiring of the traces; Picture of the assembled FETA PCB; Picture of the FETA PCB attached to the ALCT, performing the loopback test" %}
 
 ## CoTIJA  (Communication and Test Interface over JTAG for ALCT-board)
-{% include figure.html images="pihat_diagram.svg" height=300 caption="Block diagram of CoTIJA board" %}
+{% include figure.html images="pihat_diagram.svg" height="300px" caption="Block diagram of CoTIJA board" %}
 
 This PCB is a Pi-HAT that buffers single-ended to differential signals, and additionally has a 4-bit D-flip-flop that selects between multiple JTAG channels on the ALCT, for interfacing with the main FPGA module, or the "slow-control" FPGA on the ALCT Board itself. The flip flop is necessary because the ALCT board has a different voltage level than the RPi, so it is used to level-shift. This PCB was designed to replace the previous custom PCB that interfaced between the parallel port to the JTAG port.
 
-{% include figure.html images="cotija_angle.png; cotija_top.png; cotija_bottom.png" height=300 caption="CoTIJA PCB rendering" sub_captions="Angled view; Top view; Bottom view" %}
+{% include figure.html images="cotija_angle.png; cotija_top.png; cotija_bottom.png" height="300px" caption="CoTIJA PCB rendering" sub_captions="Angled view; Top view; Bottom view" %}
 
 Because some of the FPGAs on the ALCT are legacy chips, modern FPGA programs such as Vivado don't have capability to program or test the FPGAs using a boundary scan, hence the Windows XP computer remaining in use for so long. I wrote custom python software to "bit-bang" the JTAG protocal, including a state machine for the TAG controller. This allowed us to use previous test scripts, with just updating the lower level pin control to be compatible with the RPi.
