@@ -699,10 +699,10 @@ footer p {
 
 .post-view .content .latex-fig .subfig-row figure.latex-subfig img {
     height: var(--gallery-height);
-    min-height: 50px;
+    min-height: 1px;
     max-height: var(--gallery-height);
     width: auto;
-    max-width: 100%;
+    max-width: 80%;
     flex: 1 1 auto;
     object-fit: contain;
     align-self: center;
