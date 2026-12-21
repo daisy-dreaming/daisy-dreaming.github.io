@@ -630,7 +630,7 @@ footer p {
     gap: 5px;
     
 }
-  
+
 .post-view .summary .skill {
     background-color: var(--light-background-color);
     color: var(--link-color);
@@ -638,14 +638,14 @@ footer p {
     padding: 5px 10px;
     font-size: 0.9em;
 }
-  
+
 .post-view .content {
     padding: 0 50px;
     border-radius: 10px;
     counter-reset: fig-counter;
     counter-reset: subfig-counter;
 }
- 
+
 .post-view .content .image-gallery {
     display: flex;
     flex-wrap: wrap;
@@ -664,10 +664,9 @@ footer p {
     align-self: flex-start;
 }
 
-.post-view .content .latex-fig {
+.post-view .content figure.latex-fig {
     counter-increment: fig-counter;
     counter-reset: subfig-counter;
-    flex: 1 1 200px;
     margin: 0 0 5px;
     text-align: center;
 }
@@ -676,48 +675,50 @@ footer p {
     font-weight: bold;
 } */
 
-.post-view .content .latex-fig figcaption::before {
+.post-view .content figure.latex-fig figcaption.fig-caption::before {
     content: "Figure " counter(fig-counter) ": ";
     font-weight: bold;
 }
 
-.post-view .content .subfig-row {
+.post-view .content div.subfig-row {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    align-items: flex-start;
+    align-items: stretch;
     align-content: flex-start;
     width: 100%;
-    gap: 10px   
+    gap: 10px
 }
-.post-view .content .subfig-row img {
+/* .post-view .content .subfig-row img {
     height: var(--gallery-height);
     max-height: var(--gallery-height); 
     width: auto; 
     max-width: 100%;
     object-fit: contain;
     align-self: flex-start;
-}
-.post-view .content .latex-subfig {
+} */
+.post-view .content .latex-fig .subfig-row figure.latex-subfig {
     counter-increment: subfig-counter;
     flex: 1 1 200px;
     margin: 0 0 5px;
     text-align: center;
 }
 
-/* .post-view .content .latex-subfig img {
-    max-height: var(--gallery-height); 
-    width: auto; 
-    max-width: 100%;
+.post-view .content .latex-fig .subfig-row figure.latex-subfig img {
+    /* height: var(--gallery-height); */
+    max-height: var(--gallery-height);
+    width: auto;
+    flex: 0 1 auto;
+    /* max-width: 100%; */
     object-fit: contain;
     align-self: flex-start;
-} */
+}
 
-.post-view .content .latex-subfig figcaption {
+.post-view .content .latex-fig .subfig-row figure.latex-subfig figcaption.subfig-caption {
     font-weight: normal;
 }
 
-.post-view .content .latex-subfig figcaption::before {
+.post-view .content .latex-fig .subfig-row figure.latex-subfig figcaption.subfig-caption::before {
     content: "(" counter(subfig-counter, lower-alpha) ") ";
     font-weight: normal;
 }
