@@ -691,7 +691,7 @@ footer p {
     gap: 10px   
 }
 .post-view .content .subfig-row img {
-    height: var(--gallery-height); 
+    height: var(--gallery-height);
     max-height: var(--gallery-height); 
     width: auto; 
     max-width: 100%;
