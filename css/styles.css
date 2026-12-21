@@ -699,19 +699,18 @@ footer p {
 } */
 .post-view .content .latex-fig .subfig-row figure.latex-subfig {
     counter-increment: subfig-counter;
-    flex: 1 1 200px;
     margin: 0 0 5px;
     text-align: center;
+    align-items: center;
 }
 
 .post-view .content .latex-fig .subfig-row figure.latex-subfig img {
     height: var(--gallery-height);
     max-height: var(--gallery-height);
     width: auto;
-    flex: 0 1 auto;
     /* max-width: 100%; */
     object-fit: contain;
-    align-self: flex-start;
+    align-self: center;
 }
 
 .post-view .content .latex-fig .subfig-row figure.latex-subfig figcaption.subfig-caption {
