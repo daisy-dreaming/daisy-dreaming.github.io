@@ -685,18 +685,11 @@ footer p {
     flex-wrap: wrap;
     justify-content: center;
     align-items: stretch;
-    align-content: flex-start;
+    align-content: center;
     width: 100%;
     gap: 10px
 }
-/* .post-view .content .subfig-row img {
-    height: var(--gallery-height);
-    max-height: var(--gallery-height); 
-    width: auto; 
-    max-width: 100%;
-    object-fit: contain;
-    align-self: flex-start;
-} */
+
 .post-view .content .latex-fig .subfig-row figure.latex-subfig {
     counter-increment: subfig-counter;
     margin: 0 0 5px;
@@ -706,9 +699,11 @@ footer p {
 
 .post-view .content .latex-fig .subfig-row figure.latex-subfig img {
     height: var(--gallery-height);
+    min-height: 50px;
     max-height: var(--gallery-height);
     width: auto;
-    /* max-width: 100%; */
+    max-width: 100%;
+    flex: 1 1 auto;
     object-fit: contain;
     align-self: center;
 }

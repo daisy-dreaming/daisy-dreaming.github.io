@@ -10,17 +10,17 @@
       <figure class="latex-subfig">
         {% if image_name contains 'https://' %}
           <img 
-              src="{{ image_name }}"
-              alt="Web image"
-              loading="lazy"
+            src="{{ image_name }}"
+            alt="Web image"
+            loading="lazy"
           />
         {% else %}
           {% assign page_url_without_index = page.url | remove: 'index' | remove: '.html' %}
           <img 
-              src="{{ page_url_without_index }}{{ image_name }}" 
-              alt="{{image_name}}"
-              loading="lazy"
-              onerror="this.onerror=null;this.src=this.src.replace('.webp','.png').replace('.png','.webp');"
+            src="{{ page_url_without_index }}{{ image_name }}" 
+            alt="{{image_name}}"
+            loading="lazy"
+            onerror="this.onerror=null;this.src=this.src.replace('.webp','.png').replace('.png','.webp');"
           />
         {% endif %}
         {% if sub_captions[i] %}
