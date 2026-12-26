@@ -693,7 +693,7 @@ footer p {
 .post-view .content .latex-fig .subfig-row figure.latex-subfig {
     counter-increment: subfig-counter;
     margin: 0 0 5px;
-    flex: 1 1 auto;
+    /* flex: 1 1 auto; */
     width: min-content;
     text-align: center;
     align-items: flex-start;
