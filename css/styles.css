@@ -696,7 +696,7 @@ footer p {
     flex: 1 1 auto;
     width: fit-content;
     text-align: center;
-    align-items: center;
+    align-items: flex-start;
 }
 
 .post-view .content .latex-fig .subfig-row figure.latex-subfig img {
@@ -706,7 +706,7 @@ footer p {
     max-width: 100%;
     width: auto;
     object-fit: contain;
-    align-self: center;
+    align-self: flex-start;
 }
 
 .post-view .content .latex-fig .subfig-row figure.latex-subfig figcaption.subfig-caption {
