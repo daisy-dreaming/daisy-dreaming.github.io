@@ -682,8 +682,8 @@ footer p {
 
 .post-view .content div.subfig-row {
     display: flex;
-    flex-wrap: nowrap;
-    justify-content: center;
+    flex-wrap: wrap;
+    justify-content: stretch;
     align-items: stretch;
     align-content: center;
     width: 100%;
@@ -694,6 +694,7 @@ footer p {
     counter-increment: subfig-counter;
     margin: 0 0 5px;
     flex: 1 1 auto;
+    min-width: 500px;
     width: fit-content;
     text-align: center;
     align-items: flex-start;
