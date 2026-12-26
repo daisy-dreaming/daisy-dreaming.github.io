@@ -35,5 +35,8 @@ The main project goal of my internship was to find a way to extract some energy 
 {% include figure.html images="pump_diagram.png" height=400 caption="Diagram of pnsumatic pump design" %}
 
 ## Valve Mechanism
+The switching mechanism can be seen in the bottom section of Figure 2, which consists of a lever arm with two silicone-filled plugs that hang down from each side. The plugs each have a ferromagnetic screw through the center that aligns with the intake/outake pipes and is attracted to the disk magnets on the outside of the pipes. One side of the lever arm has a relatively weak spring that connects to the top of the bellows, such that when the bellows reach their maximum height the lever arm will switch, opening the outake pipe, and closing the intake, thus allowing the bellows to deflate and return to the original position. The weight of the plate at the top of the bellows, connected via the spring, pushes the lever arm back to its original position when it reaches the bottom, thus resetting the pump to its original state with the intake open, and outake closed. This last return mechanism could have used more fine-tuning, but still worked as a prototype, as can be seen in the video below.
+
+{% include video-figure.html images="pump_demo.png" videos="demo_vid.MOV" height=400 caption="Video demo of pump prototype" %}
 
 ## Custom Impulse Sealer

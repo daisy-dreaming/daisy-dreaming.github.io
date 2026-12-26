@@ -711,6 +711,17 @@ footer p {
     align-self: flex-start;
 }
 
+.post-view .content .latex-fig .subfig-row figure.latex-subfig video {
+    height: var(--gallery-height);
+    min-height: 50px;
+    max-height: var(--gallery-height);
+    max-width: 100%;
+    width: auto;
+    flex: 1 1 auto;
+    object-fit: contain;
+    align-self: flex-start;
+}
+
 .post-view .content .latex-fig .subfig-row figure.latex-subfig figcaption.subfig-caption {
     font-weight: normal;
     width: 100%;

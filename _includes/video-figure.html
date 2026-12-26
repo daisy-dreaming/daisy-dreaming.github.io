@@ -1,0 +1,38 @@
+{% assign image_paths = include.images | split: "; " %}
+{% assign vid_paths = include.videos | split: "; " %}
+{% assign sub_captions = include.sub_captions | split: "; " %}
+{% assign gallery_height = include.height | default: "300" %}
+
+<figure class="latex-fig">
+  <div class="subfig-row" style="--gallery-height: {{ gallery_height }}px;">
+    {% for vid_path in vid_paths %}
+      {% assign vid_name = vid_path | strip %}
+      {% assign i = forloop.index0 %}
+      {% assign image_name = image_paths[i] | strip %}
+      <figure class="latex-subfig">
+        {% if vid_name contains 'https://' %}
+          <video controls poster="{{ page_url_without_index }}{{ image_name }}">
+            <source src="{{ vid_name }}" type="video/mp4">
+            <source src="{{ vid_name }}" type="video/webm">
+            <source src="{{ vid_name }}" type="video/ogg">
+            Your browser does not support the video tag.
+          </video>
+        {% else %}
+          {% assign page_url_without_index = page.url | remove: 'index' | remove: '.html' %}
+          <video controls poster="{{ page_url_without_index }}{{ image_name }}">
+            <source src="{{ page_url_without_index }}{{ vid_name }}" type="video/mp4">
+            <source src="{{ page_url_without_index }}{{ vid_name }}" type="video/webm">
+            <source src="{{ page_url_without_index }}{{ vid_name }}" type="video/ogg">
+            Your browser does not support the video tag.
+          </video>
+        {% endif %}
+        {% if sub_captions[i] %}
+          <figcaption class="subfig-caption">{{ sub_captions[i] | strip }}</figcaption>
+        {% endif %}
+      </figure>
+    {% endfor %}
+  </div>
+  {% if include.caption %} 
+    <figcaption class="fig-caption">{{ include.caption }}</figcaption>
+  {% endif %}
+</figure>
