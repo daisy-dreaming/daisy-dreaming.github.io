@@ -682,7 +682,7 @@ footer p {
 
 .post-view .content div.subfig-row {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: center;
     align-items: stretch;
     align-content: center;
@@ -693,8 +693,10 @@ footer p {
 .post-view .content .latex-fig .subfig-row figure.latex-subfig {
     counter-increment: subfig-counter;
     margin: 0 0 5px;
-    /* flex: 1 1 auto; */
-    width: min-content;
+    flex: 0 1 auto;
+    width: max-content;
+    max-width: 100%;
+    min-width: 0;
     text-align: center;
     align-items: flex-start;
 }
@@ -705,12 +707,15 @@ footer p {
     max-height: var(--gallery-height);
     max-width: 100%;
     width: auto;
+    flex: 1 1 auto;
     object-fit: contain;
     align-self: flex-start;
 }
 
 .post-view .content .latex-fig .subfig-row figure.latex-subfig figcaption.subfig-caption {
     font-weight: normal;
+    width: 100%;
+    contain: inline-size;
 }
 
 .post-view .content .latex-fig .subfig-row figure.latex-subfig figcaption.subfig-caption::before {
