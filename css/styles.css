@@ -684,7 +684,7 @@ footer p {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    align-items: center;
+    align-items: stretch;
     align-content: center;
     width: 100%;
     gap: 10px
@@ -694,7 +694,7 @@ footer p {
     counter-increment: subfig-counter;
     margin: 0 0 5px;
     flex: 1 1 auto;
-    max-width: 80%;
+    width: fit-content;
     text-align: center;
     align-items: center;
 }
