@@ -694,7 +694,7 @@ footer p {
     counter-increment: subfig-counter;
     margin: 0 0 5px;
     flex: 1 1 auto;
-    min-width: 100px;
+    min-width: 200px;
     width: min-content;
     text-align: center;
     align-items: center;
