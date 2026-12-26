@@ -34,7 +34,7 @@ A single GEM layer is a metal foil at High Voltage (HV) with microscopic perfora
 
 {% include figure.html images="gem_stackup.png" height="50" caption="GEM Layer Stackup [picture sourced from CMS documentation]" %}
 
-{% include figure.html images="me0_geb.png" height=500 caption="Picture of GEM Electronics Board (GEB) with labels for various electronics modules" %}
+{% include figure.html images="me0_geb.png" height="50" caption="Picture of GEM Electronics Board (GEB) with labels for various electronics modules" %}
 
 The GEM Electronics Board (GEB) is a base plate PCB that provides interconnects for the ME0 OptoHybrid (OH) boards and VFAT ADC modules, and power from the bPOL DC-DC converters. The GEB is split into a Narrow and Wide panel, with each panel hosting 2 OH modules, 12 ADC modules, and 3 DC-DC modules (1.2VD, 1.2VA, and 2.5V).
 
@@ -44,7 +44,7 @@ The GEM Electronics Board (GEB) is a base plate PCB that provides interconnects 
 The OH board provides readout interfaces for six frontend VFAT ADC modules, featuring two lpGBT ASICs configured as a main (M) and secondary (S) chip, and a VTRx+ optical-electric transceiver module. The VTRx+ sends and receives data over fiber optic cables, using two uplinks (one for each lpGBT chips), and one downlink, in addition to converting between electrical and optical signals to/from the lpGBTs. Each lpGBT chip takes data from three VFAT modules and serializes it to be sent to the backend via the two VTRx+ uplinks. For each VFAT module that the lpGBT is connected to, there are 9 data input electrical links (e-links) from the VFAT (8 for data, and one trigger). For ouputs going to the VFAT, there is one data e-link that is used for sending configuration data, along with a reset, and clock e-link. The main lpGBT chip receives data from the VTRx+ downlink, and sends it in serial to the secondary chip.
 
 ## QUESO Tester Board (QUalification of Electrical Signals and Optics)
-{% include figure.html images="quesos.jpg" height=400 caption="Picture of 8 QUESO PCBs mounted on aluminum plates" %}
+{% include figure.html images="quesos.jpg" height="50" caption="Picture of 8 QUESO PCBs mounted on aluminum plates" %}
 
 In order to perform a pseudo-random-bit-sequence (PRBS) bit-error-rate (BER) test at the full LHC operational speed of 40 MHz - the VFAT electronic modules on the GEB cannot perform a loopback test at full speed - we employed the QUESO tester board, which has 3 FPGAs on board. The FPGAs additionally perform a unique XOR bitmask encryption on each e-link to ensure that if any are shorted, they cannot artificially pass the BER test from crosstalk. The encryption is performed by XOR-ing a unique key at the byte level, and is then de-encrypted by the backend.
 

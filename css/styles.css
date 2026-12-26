@@ -684,7 +684,7 @@ footer p {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    align-items: stretch;
+    align-items: center;
     align-content: center;
     width: 100%;
     gap: 10px
@@ -693,6 +693,7 @@ footer p {
 .post-view .content .latex-fig .subfig-row figure.latex-subfig {
     counter-increment: subfig-counter;
     margin: 0 0 5px;
+    flex: 1 1 auto;
     text-align: center;
     align-items: center;
 }
@@ -703,13 +704,13 @@ footer p {
     max-height: var(--gallery-height);
     width: auto;
     max-width: 80%;
-    flex: 1 1 auto;
     object-fit: contain;
     align-self: center;
 }
 
 .post-view .content .latex-fig .subfig-row figure.latex-subfig figcaption.subfig-caption {
     font-weight: normal;
+    overflow-wrap: break-word;
 }
 
 .post-view .content .latex-fig .subfig-row figure.latex-subfig figcaption.subfig-caption::before {
