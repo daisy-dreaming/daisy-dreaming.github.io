@@ -701,7 +701,7 @@ footer p {
 }
 
 .post-view .content .latex-fig .subfig-row figure.latex-subfig img {
-    height: var(--gallery-height);
+    /* height: var(--gallery-height); */
     min-height: 50px;
     max-height: var(--gallery-height);
     max-width: 100%;
