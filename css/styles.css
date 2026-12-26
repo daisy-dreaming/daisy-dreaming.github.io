@@ -695,9 +695,9 @@ footer p {
     margin: 0 0 5px;
     flex: 1 1 auto;
     min-width: 500px;
-    width: fit-content;
+    width: auto;
     text-align: center;
-    align-items: flex-start;
+    align-items: center;
 }
 
 .post-view .content .latex-fig .subfig-row figure.latex-subfig img {
