@@ -694,6 +694,7 @@ footer p {
     counter-increment: subfig-counter;
     margin: 0 0 5px;
     flex: 1 1 auto;
+    max-width: 80%;
     text-align: center;
     align-items: center;
 }
@@ -702,15 +703,14 @@ footer p {
     height: var(--gallery-height);
     min-height: 1px;
     max-height: var(--gallery-height);
+    max-width: 100%;
     width: auto;
-    max-width: 80%;
     object-fit: contain;
     align-self: center;
 }
 
 .post-view .content .latex-fig .subfig-row figure.latex-subfig figcaption.subfig-caption {
     font-weight: normal;
-    overflow-wrap: break-word;
 }
 
 .post-view .content .latex-fig .subfig-row figure.latex-subfig figcaption.subfig-caption::before {
