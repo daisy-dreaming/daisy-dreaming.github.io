@@ -24,7 +24,7 @@ The entro-chemical system leverages properties of entropy and a difference in ch
 
 A single entrochemical cell is a self-contained unit with the low and high concentration solutions, seperated by a thin, plastic wall, to allow for thermal conduction, and connected via PVC pipes to allow the water vapor to travel from the low to high concentration solution. In this configuration, shown below in the first diagram, the water vapor carries some latent heat with it, but this heat is then transferred back via conduction. By keeping the solutions at a constant temperature, it maximizes the rate of vapor flow rate, heat transfer, and potential pressure differential between the two solutions (specifically the partial pressure of each respective solution when it is isolated), for a single cell. Hypothetically, one could use additional cells under a more complex configuration, to raise the temperature of the low concentration side, and lower the temperature of the high concentration side, thus increasing the pressure gradients.
 
-{% include figure.html images="entrochem_diagram.svg; entro-heatpump_diagram.svg" height="50" caption="Simplified diagrams of entro-chemical cell configurations. Not pictured here, are additional pipe connections to a vacuum pump, other cells, and insulated containers." sub_captions="Pressure-gradient generator; Heat pump chain configuration" %}
+{% include figure.html images="entrochem_diagram.svg; entro-heatpump_diagram.svg" height=400 caption="Simplified diagrams of entro-chemical cell configurations. Not pictured here, are additional pipe connections to a vacuum pump, other cells, and insulated containers." sub_captions="Pressure-gradient generator; Heat pump chain configuration" %}
 
 These cells are highly reconfigurable and can be chained together to amplify the effects. For example in the second diagram, the cells can be chained together to act as a heat pump by connecting the low concentration of one cell, to the high concentration, instead of connecting the pipes to its own adjacent solution within the same cell. A target insulated container can be connected at the either end to achieve the intended purpose of heating or cooling water.
 
@@ -32,7 +32,7 @@ These cells are highly reconfigurable and can be chained together to amplify the
 
 The main project goal of my internship was to find a way to extract some energy back from the system in order to increase efficiency, or find another use-case for the technology, that would allow for extracting energy from environmental heat. The proposed design was a pneumatic pump that uses a thin plastic bellows and a valve system to open and close the airways to the two solution sides. By switching between the two sides, the low concentration side inflates the bellows from boiling, and then the high concentration side deflates it by absorbing the water vapor. My task was to design a passive mechanism to automatically control toggling the valves. In addition, I improved the manufacturing technique for making the thin plastic bellows, allowing for increasing the area and volume, thus increasing the capacity for doing work.
 
-{% include figure.html images="pump_diagram.png" height="50" caption="Diagram of pnsumatic pump design" %}
+{% include figure.html images="pump_diagram.png" height=400 caption="Diagram of pnsumatic pump design" %}
 
 ## Valve Mechanism
 
