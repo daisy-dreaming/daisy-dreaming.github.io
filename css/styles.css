@@ -694,7 +694,7 @@ footer p {
     counter-increment: subfig-counter;
     margin: 0 0 5px;
     flex: 1 1 auto;
-    min-width: 200px;
+    min-width: 500px;
     width: min-content;
     text-align: center;
     align-items: center;
@@ -702,7 +702,7 @@ footer p {
 
 .post-view .content .latex-fig .subfig-row figure.latex-subfig img {
     height: var(--gallery-height);
-    min-height: 1px;
+    min-height: 50px;
     max-height: var(--gallery-height);
     max-width: 100%;
     width: auto;
