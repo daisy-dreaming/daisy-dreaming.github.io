@@ -47,3 +47,63 @@ To ensure proper switching of the filter, a normal binary encoding would not be 
 | 111 | 101 | 5 |
 | 101 | 110 | 6 |
 | 100 | 111 | 7 |
+
+<table>
+  <thead>
+    <tr>
+      <th>Gray Code</th>
+      <th>Binary</th>
+      <th>Decimal</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- 0 -->
+    <tr>
+      <td>000</td>
+      <td>000</td>
+      <td>0</td>
+    </tr>
+    <!-- 1 -->
+    <tr>
+      <td>001</td>
+      <td>001</td>
+      <td>1</td>
+    </tr>
+    <!-- 2 -->
+    <tr>
+      <td>011</td>
+      <td>010</td>
+      <td>2</td>
+    </tr>
+    <!-- 3 -->
+    <tr>
+      <td>010</td>
+      <td>011</td>
+      <td>3</td>
+    </tr>
+    <!-- 4 -->
+    <tr>
+      <td>110</td>
+      <td>100</td>
+      <td>4</td>
+    </tr>
+    <!-- 5 -->
+    <tr>
+      <td>111</td>
+      <td>101</td>
+      <td>5</td>
+    </tr>
+    <!-- 6 -->
+    <tr>
+      <td>101</td>
+      <td>110</td>
+      <td>6</td>
+    </tr>
+    <!-- 7 -->
+    <tr>
+      <td>100</td>
+      <td>111</td>
+      <td>7</td>
+    </tr>
+  </tbody>
+</table>
