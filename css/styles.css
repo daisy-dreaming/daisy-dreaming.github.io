@@ -776,9 +776,9 @@ footer p {
     background-color: var(--light-background-color);
 }
 
-.post-view .content thead tr th {
+.post-view .content table thead tr th {
     /* background-color: var(--background-color); */
-    background-color: #666;
+    background-color: #666666;
 }
 
 .post-view .content th {
