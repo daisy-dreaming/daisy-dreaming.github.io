@@ -776,24 +776,19 @@ footer p {
     background-color: var(--light-background-color);
 }
 
-.post-view .content table thead tr th {
-    /* background-color: var(--background-color); */
-    background-color: #666666;
-}
-
 .post-view .content th {
     padding: 8px;
     text-align: left;
-    border-bottom: 1px solid #e9ecef;
-    background-color: #f8f9fa;
-    color: #495057;
+    border-bottom: 1px solid var(--border-color);
+    background-color: var(--background-color);
+    color: var(--text-color);
     font-size: calc(10px + 0.5vw); /* Matches h2 size */
 }
 
 .post-view .content td {
     padding: 8px;
     text-align: left;
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 1px solid var(--border-color);
     color: var(--text-color);
     font-size: calc(10px + 0.5vw); /* Matches p size */
 }
