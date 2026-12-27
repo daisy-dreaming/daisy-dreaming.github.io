@@ -752,7 +752,7 @@ footer p {
     padding-left: 20px;
     margin: 0;
 }
-  
+
 .post-view .content blockquote {
     border-left: 4px solid #3498db;
     margin: 1em 0;
@@ -769,11 +769,15 @@ footer p {
     margin: 20px 0;
 }
   
-  .post-view .content table {
+.post-view .content table {
     width: 100%;
     border-collapse: collapse;
     margin: 1em 0;
     background-color: var(--light-background-color);
+}
+
+.post-view .content thead {
+    background-color: var(--background-color);
 }
 
 .post-view .content th {

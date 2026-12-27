@@ -35,19 +35,7 @@ To encode the bits, a physical filter is place between the two PCBs which is the
 
 To ensure proper switching of the filter, a normal binary encoding would not be precise enough since multiple bits could change at slightly different times producing "glitchy" octave jumps. To correct for this, I used a Gray Code binary encoding, that only allows one bit to change off-on at a time. The bits are then interpreted by the RPi and essentially de-encrypted to get the actual octave number (0 - 7).
 
-### Gray Code - Binary Encoding Table
-| Gray Code | Binary | Decimal |
-| :--- | :---: | ---: |
-| Centered | Centered | Centered |
-| 000 | 000 | 0 |
-| 001 | 001 | 1 |
-| 011 | 010 | 2 |
-| 010 | 011 | 3 |
-| 110 | 100 | 4 |
-| 111 | 101 | 5 |
-| 101 | 110 | 6 |
-| 100 | 111 | 7 |
-
+## Gray Code - Binary Encoding Table
 <table>
   <thead>
     <tr>
