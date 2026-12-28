@@ -780,7 +780,7 @@ footer p {
     padding: 8px;
     text-align: left;
     border-bottom: 1px solid var(--border-color);
-    background-color: var(--light-background-color);
+    background-color: var(--border-color);
     color: var(--text-color);
     font-size: calc(10px + 0.5vw); /* Matches h2 size */
 }
