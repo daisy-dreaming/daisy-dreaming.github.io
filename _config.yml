@@ -97,9 +97,9 @@ colors:
   text:             "#17191c"
   background:       "#f3f5eb"
   light_background: "#c3cba6"
-  link:             "#41666f"
+  link:             "#3b7584"
   border:           "#a6c3cb"
-  highlight:        "#1b2b2f"
+  highlight:        "#1b373d"
 
 custom theme:
   text:             "#17191c"
