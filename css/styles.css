@@ -373,7 +373,7 @@ nav .mobile-nav {
 .project-card .read-more {
     background-color: transparent;
     border: none;
-    color: var(--highlight-color);
+    color: var(--link-color);
     cursor: pointer;
     font-size: 0.9em;
     margin-top: 5px;
@@ -438,8 +438,8 @@ nav .mobile-nav {
     justify-content: center;
     align-items: center;
     padding: 3px 8px;
-    background-color: var(--light-background-color);
-    color: var(--link-color);
+    background-color: var(--border-color);
+    color: var(--highlight-color);
     border-radius: 10px;
     font-size: 14px;
 }
@@ -632,8 +632,8 @@ footer p {
 }
 
 .post-view .summary .skill {
-    background-color: var(--light-background-color);
-    color: var(--link-color);
+    background-color: var(--border-color);
+    color: var(--highlight-color);
     border-radius: 12px;
     padding: 5px 10px;
     font-size: 0.9em;
