@@ -354,7 +354,7 @@ nav .mobile-nav {
     border-radius: 10px;
     font-size: 0.9em;
     background-color: var(--border-color);
-    color: var(--link-color);
+    color: var(--highlight-color);
     white-space: nowrap; 
 }
 

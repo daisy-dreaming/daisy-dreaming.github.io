@@ -98,7 +98,7 @@ colors:
   background:       "#eadfec"
   light_background: "#d1b9d4"
   border:           "#92bcb8"
-  link:             "#58908a"
+  link:             "#8a5890"
   highlight:        "#31514e"
 
 custom theme:
@@ -106,7 +106,7 @@ custom theme:
   background:       "#eadfec"
   light_background: "#d1b9d4"
   border:           "#92bcb8"
-  link:             "#58908a"
+  link:             "#8a5890"
   highlight:        "#31514e"
 
 # A few examples. 
