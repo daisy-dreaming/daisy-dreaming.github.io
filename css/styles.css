@@ -734,7 +734,7 @@ footer p {
 }
   
 .post-view .content  a {
-    color: #3498db;
+    color: var(--link-color);
     text-decoration: none;
     transition: color 0.3s ease;
     margin-bottom: 1em;
@@ -745,7 +745,7 @@ footer p {
 }
 
 .post-view .content  a:hover {
-    color: #2980b9;
+    color: var(--highlight-color);
 }
   
 .post-view .content ul, ol {
