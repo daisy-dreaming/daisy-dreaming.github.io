@@ -95,7 +95,7 @@ formspree-key: mdegrpqq
 # Active theme (Updatethis to switch themes). Make sure to keep the indentation the samne.
 colors:
   text:             "#17191c"
-  background:       "#eadfec"
+  background:       "#f8f1f9"
   light_background: "#d1b9d4"
   border:           "#92bcb8"
   link:             "#8a5890"
@@ -103,7 +103,7 @@ colors:
 
 custom theme:
   text:             "#17191c"
-  background:       "#eadfec"
+  background:       "#f8f1f9"
   light_background: "#d1b9d4"
   border:           "#92bcb8"
   link:             "#8a5890"
