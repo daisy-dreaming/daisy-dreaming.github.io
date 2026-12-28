@@ -353,7 +353,7 @@ nav .mobile-nav {
     padding: 0 6px;
     border-radius: 10px;
     font-size: 0.9em;
-    background-color: var(--light-background-color);
+    background-color: var(--border-color);
     color: var(--link-color);
     white-space: nowrap; 
 }
