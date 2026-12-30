@@ -10,7 +10,6 @@
 title: Daisy Gotler's Portfolio # This is what shows up in the tab of the browser
 
 
-
 # Hero Section
 name: Daisy Gotler
 headline: Electrical Engineer
@@ -19,7 +18,7 @@ description: >- # dont remove this line. this will ignore all new lines until th
   My interests include renewable energy, sustainability, "green tech," sensors, and control systems.
 
 # Place your profile image in /assets/images/profile-image/folder and edit the file name
-profile_image: ./assets/images/profile-image/IMG_1995.JPG
+profile_image: ./assets/images/profile-image/headshot_gold.jpg
 
 
 # Link your resume
@@ -36,7 +35,7 @@ external-links:    # input only your own url slug. The icons with missing entrie
   medium:            # https://medium.com/@{your url slug} 
   x-twitter:   # https://x.com/{your url slug} 
   threads:            # https://threads.net/@{your url slug} 
-  instragram:       # https://instagram.com/{your url slug} 
+  instagram:       # https://instagram.com/{your url slug} 
   youtube:           # https://youtube.com/@{your url slug} 
   discord:            # https://discord.com/users/{your url slug} 
   bluesky:           # https://bsky.app/profile/{your url slug} 
