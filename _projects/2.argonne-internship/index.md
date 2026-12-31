@@ -8,6 +8,10 @@ skills:
   - FreeCAD
   - CNC Machining
   - Arduino Nano
+  - Soldering
+  - Power Electronics
+  - Relays
+  - Resistive Heating Wire
 
 main-image: /pump_diagram_long.png
 ---

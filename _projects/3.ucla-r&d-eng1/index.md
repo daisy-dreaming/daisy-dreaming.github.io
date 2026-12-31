@@ -2,18 +2,17 @@
 layout: post
 title: ME0 OptoHybrid Acceptance Testing + Additional Accomplishments
 subtitle: Research & Development Engineer 1 | UCLA Physics & Astronomy Department | February 2023 - September 2024
-description: As a R&D Engineer 1 at UCLA in the Physics & Astronomy Department, I led the manufacturing and acceptance testing of over 1000 PCB's, that will be used in the ME0 Detector for the CMS Experiment at the Large Hadron Collider (LHC). Additionally, I developed two PCB's for updating the teststand for an older FPGA data board.
+description: As an R&D Engineer 1 at UCLA in the Physics & Astronomy Department, I led the manufacturing and acceptance testing of over 1000 PCBs that will be used in the ME0 Detector for the CMS Experiment at the Large Hadron Collider (LHC). Additionally, I developed two PCB's for updating the teststand for an older FPGA data board.
 skills:
   - PCB Testing
-  - PCB Design
-  - Python Scripting
-  - Electronics Tests
-  - VHDL Firmware
+  - Electronics Test Automation
   - Python
+  - VHDL Firmware
   - Vivado
   - Raspberry Pi
+  - PCB Design
   - Circuit Debugging
-  - Micro-Soldering (repairs and assembly)
+  - SMD/SMT Micro-Soldering
   - Testing & Shipping Protocols
 
 main-image: /ucla_teststand.jpg
@@ -30,7 +29,7 @@ The ME0 detector is the most far forward of its class of Gas Electron Multiplier
 
 {% include figure.html images="gem_electron_microscope.png; gem_hole.png" height=300 caption="GEM Foil Architecture [pictures sourced from CMS documentation]" sub_captions="Scanning Electron Microscope (SEM) picture of GEM foil; Rendering of GEM foil hole" %}
 
-A single GEM layer is a metal foil at High Voltage (HV) with microscopic perforations which concentrate the electric field. When a charged particle passes through the detector it ionizes the gas inside the chamber and the electrons produced by ionization travel through the holes and multiply due to the high E field. A typical GEM detector consists of a drift cathode (solid metal foil), three GEM foils at decreasing HV levels to move the electrons towards the Readout Board (nominally at GND) consisting of traces which pick up the signal through induction and are then amplified and read out as discrete channels by an Analog-to-Digital Converter (ADC).
+A single GEM layer is a metal foil at High Voltage (HV) with microscopic perforations, which concentrate the electric field. When a charged particle passes through the detector, it ionizes the gas inside the chamber, and the electrons produced by ionization travel through the holes and multiply due to the high E field. A typical GEM detector consists of a drift cathode (solid metal foil), three GEM foils at decreasing HV levels to move the electrons towards the Readout Board (nominally at GND) consisting of traces which pick up the signal through induction and are then amplified and read out as discrete channels by an Analog-to-Digital Converter (ADC).
 
 {% include figure.html images="gem_stackup.png" height=300 caption="GEM Layer Stackup [picture sourced from CMS documentation]" %}
 
