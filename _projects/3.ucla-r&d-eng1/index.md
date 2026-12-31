@@ -1,7 +1,7 @@
 ---
 layout: post
 title: ME0 OptoHybrid Acceptance Testing + Additional Accomplishments
-subtitle: Research & Development Engineer 1 | UCLA Physics & Astronomy Department
+subtitle: Research & Development Engineer 1 | UCLA Physics & Astronomy Department | February 2023 - September 2024
 description: As a R&D Engineer 1 at UCLA in the Physics & Astronomy Department, I led the manufacturing and acceptance testing of over 1000 PCB's, that will be used in the ME0 Detector for the CMS Experiment at the Large Hadron Collider (LHC). Additionally, I developed two PCB's for updating the teststand for an older FPGA data board.
 skills:
   - PCB Testing

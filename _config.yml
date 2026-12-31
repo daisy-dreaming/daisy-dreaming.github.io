@@ -57,32 +57,35 @@ skills:
     - AC Function Generator
   - category: Circuit Simulation
     tools:
-    - Cadence SPICE
+    - Cadence SPICE (Analog, Mixed-Signal)
     - Vivado (FPGA)
     - MATLAB/Simulink
-    - pLECS (power electronics)
-  - category: PCB Design (Schematic Capture, PCB Layout)
+    - pLECS (Power Electronics)
+  - category: PCB Design
     tools:
+    - Schematic Capture
+    - PCB Layout
     - Altium Designer
     - KiCad
-    - Cadence OrCad
     - Cadence Allegro
-  - category: 3D Modeling
+  - category: 3D Modeling & Manufacturing
     tools:
     - FreeCad
-  - category: Prototyping
+    - CNC
+    - 3D Printing
+  - category: Electronics Prototyping
     tools:
-    - Breadboarding for circuit testing
+    - Breadboarding
+    - Circuit Testing
     - Arduino
     - Raspberry Pi
     - Raspberry Pi Pico
-    - CNC
-    - 3D Printing
     - Soldering (THT, SMT microsoldering) 
   - category: Programming
     tools:
     - Python
     - C/C++
+    - HTML+CSS
     - MATLAB
     - Verilog
     - VHDL
